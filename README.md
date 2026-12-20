@@ -1,5 +1,7 @@
 # Mobile IoT — мониторинг и управление климатическими датчиками
 
+[![CI](https://github.com/Yrysbek03/mobile-iot/actions/workflows/ci.yml/badge.svg)](https://github.com/Yrysbek03/mobile-iot/actions/workflows/ci.yml)
+
 Final Project курса «Мобильные приложения IoT систем». Версия 1.0 · 2026-12-20 · автор: студент курса.
 
 Flutter-приложение для Android и серверный стенд: датчики (симуляторы) шлют телеметрию по MQTT, backend

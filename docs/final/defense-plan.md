@@ -52,6 +52,6 @@ open -a Docker && ./run.sh stand                  # «5 ok, 0 fail»
 
 1. Повторить замеры батареи и кадров на телефоне (`./run.sh battery`, `frame-bench`).
 2. Привязать тенант в ACL Mosquitto (вместо паттерна с `+`) — закрыть T-05 и на стенде.
-3. Инициализировать git, проверить историю на секреты (`git log -p | grep`), закоммитить `pubspec.lock`.
+3. Вести историю коммитами по задачам (сейчас — 3 коммита; репозиторий github.com/Yrysbek03/mobile-iot, CI зелёный).
 4. Заполнить research notes и paper review (личная работа).
 5. Подпись release upload-ключом.
