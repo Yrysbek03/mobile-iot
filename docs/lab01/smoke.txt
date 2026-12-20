@@ -1,0 +1,13 @@
+✔ docker compose: запущены сервисы: api-tls backend mosquitto postgres redis simulator 
+✔ backend /healthz -> ok
+✔ OpenAPI доступен (http://localhost:8000/docs)
+✘ MQTT: за 30 с сообщений нет. Ответ: Connection error: Connection Refused: not authorised
+   ── клиенты, подключавшиеся к брокеру (кроме служебных auto-*):
+   miot-mosquitto  | 1797669066: New client connected from 172.18.0.6:41589 as miot-backend-3f55bc35 (p4, c1, k30, u'backend').
+   miot-mosquitto  | 1797714235: New client connected from 172.18.0.3:36027 as simulator-9b37b472 (p4, c1, k30, u'simulator').
+   miot-mosquitto  | 1797714238: New client connected from 172.18.0.7:56035 as miot-backend-fb463def (p4, c1, k30, u'backend').
+   miot-mosquitto  | 1797714308: New client connected from 172.18.0.3:58855 as simulator-f2c9bbcf (p4, c1, k30, u'simulator').
+   miot-mosquitto  | 1797714312: New client connected from 172.18.0.7:35951 as miot-backend-1c4c540d (p4, c1, k30, u'backend').
+   ── последние строки simulator:
+✔ Redis отвечает
+---- итог: 4 ok, 1 fail

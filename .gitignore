@@ -1,0 +1,53 @@
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+# secrets
+.env
+mosquitto/config/passwd
+mosquitto/certs/*.key
+mobile/assets/certs/*.key
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/coverage/
+mobile/**/*.g.dart
+mobile/**/*.freezed.dart
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Docker volumes
+mosquitto/data/
+mosquitto/log/
+.token
+
+# Lab 10: QR-наклейки содержат claim_secret — в репозиторий не кладём
+docs/lab10/qr/
+
+# Lab 11: PKI стенда (ключи) и секреты Firebase
+certs/
+mosquitto/certs/*.key
+mosquitto/certs/devices/*.key
+secrets/*
+!secrets/README.md
+mobile/android/app/google-services.json
+mobile/ios/Runner/GoogleService-Info.plist
+
+# Final: сборочный мусор в корне (сторонние пакеты Firebase с ключами из примеров)
+/build/
+# архивы копий docs: в Архив.zip лежит lab10/qr/ с claim_secret
+docs/*.zip
+# хеши паролей Mosquitto — генерируются scripts/mqtt_users.sh (./run.sh stand)
+mosquitto/passwd
+# материалы курса (преподавателя) — не публикуем
+SYLLABUS.md
+SYLLABUS.pdf

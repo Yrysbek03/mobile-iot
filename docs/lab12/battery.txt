@@ -1,0 +1,27 @@
+== fg — foreground, экран вкл, WS онлайн
+   длительность: 2h 0m 0s 916ms
+   cpu_ms: 0
+   сеть: 1.18MB rx / 237.38KB tx (Wi-Fi)
+   wakelock: —
+   alarms: 0
+   мА·ч (оценка): 0.326
+   состояние процесса: Foreground activities: 2h 0m 0s 916ms realtime; Top for: 2h 0m 0s 916ms
+   сервер: WS accepted 0, HTTP-запросов (без /healthz) 14
+== bg_closed — background, WS закрыт (после)
+   длительность: 2h 0m 0s 714ms
+   cpu_ms: 0
+   сеть: 107.49KB rx / 11.72KB tx (Wi-Fi)
+   wakelock: GOOGLE_C2DM: 1s 285ms; *job*r/#BackgroundWorker#@androidx.work.systemjobscheduler@kz.enu.almakhan.mobile/androidx.work.impl.background.systemjob.SystemJobService: 3s 263ms; *alarm*: 5ms; NotificationManagerService:post:kz.enu.almakhan.mobile: 2s 403ms; io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService:run: 484ms; *job*r/kz.enu.almakhan.mobile/io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService: 201ms; io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingBackgroundService:launch: 5m 0s 301ms; wake:com.google.firebase.iid.WakeLockHolder: 79ms
+   alarms: 0
+   мА·ч (оценка): 0.108
+   состояние процесса: Background for: 19s 980ms; Cached for: 1h 59m 40s 734ms
+   сервер: WS accepted 1, HTTP-запросов (без /healthz) 3796
+== bg_open — background, WS открыт (до)
+   длительность: 2h 0m 0s 605ms
+   cpu_ms: 0
+   сеть: 88.88KB rx / 21.76KB tx (Wi-Fi)
+   wakelock: *job*r/#BackgroundWorker#@androidx.work.systemjobscheduler@kz.enu.almakhan.mobile/androidx.work.impl.background.systemjob.SystemJobService: 889ms; *alarm*: 111ms
+   alarms: 0
+   мА·ч (оценка): 0.0561
+   состояние процесса: Background for: 2s 126ms; Cached for: 1h 59m 58s 479ms
+   сервер: WS accepted 3, HTTP-запросов (без /healthz) 13

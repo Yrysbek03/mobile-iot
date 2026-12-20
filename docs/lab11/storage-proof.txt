@@ -1,0 +1,60 @@
+# Хранилище приложения на эмуляторе (2026-11-15 03:35), run-as kz.enu.almakhan.mobile (debug-сборка)
+
+== ls -la shared_prefs databases files app_flutter
+-- shared_prefs
+total 88
+drwxrwx--x 2 u0_a223 u0_a223 4096 2026-11-15 03:33 .
+drwx------ 9 u0_a223 u0_a223 4096 2026-11-15 02:55 ..
+-rw-rw---- 1 u0_a223 u0_a223  533 2026-10-19 05:35 FlutterSecureKeyStorage.xml
+-rw-rw---- 1 u0_a223 u0_a223 1144 2026-11-15 03:33 FlutterSecureStorage.xml
+-rw-rw---- 1 u0_a223 u0_a223  186 2026-11-15 03:32 FlutterSharedPreferences.xml
+-rw-rw---- 1 u0_a223 u0_a223   65 2026-11-15 03:33 com.google.android.gms.appid.xml
+-rw-rw---- 1 u0_a223 u0_a223  190 2026-11-15 02:55 com.google.firebase.messaging.xml
+-rw-rw---- 1 u0_a223 u0_a223  154 2026-11-15 01:15 com.google.mlkit.internal.xml
+-rw-rw---- 1 u0_a223 u0_a223  205 2026-11-15 02:55 io.flutter.firebase.messaging.callback.xml
+-rw-rw---- 1 u0_a223 u0_a223  140 2026-11-15 02:55 io.flutter.plugins.firebase.messaging.permissions.xml
+-rw-rw---- 1 u0_a223 u0_a223  130 2026-11-15 02:55 notification_plugin_cache.xml
+-- databases
+total 76
+drwxrwx--x 2 u0_a223 u0_a223  4096 2026-11-15 01:15 .
+drwx------ 9 u0_a223 u0_a223  4096 2026-11-15 02:55 ..
+-rw-rw---- 1 u0_a223 u0_a223 53248 2026-11-15 01:32 com.google.android.datatransport.events
+-rw-rw---- 1 u0_a223 u0_a223     0 2026-11-15 01:32 com.google.android.datatransport.events-journal
+-- files
+total 68
+drwxrwx--x 3 u0_a223 u0_a223  4096 2026-11-15 03:34 .
+drwx------ 9 u0_a223 u0_a223  4096 2026-11-15 02:55 ..
+-rw------- 1 u0_a223 u0_a223 20480 2026-11-15 03:34 alerts.sqlite
+drwx------ 2 u0_a223 u0_a223  4096 2026-11-15 02:55 datastore
+-rw------- 1 u0_a223 u0_a223   406 2026-11-15 02:55 flutter_callback_cache.json
+-rw------- 1 u0_a223 u0_a223     0 2026-11-15 02:55 generatefid.lock
+-rw------- 1 u0_a223 u0_a223    24 2026-11-15 03:32 profileInstalled
+-- app_flutter
+total 28
+drwxrwx--x 3 u0_a223 u0_a223 4096 2026-11-15 03:31 .
+drwx------ 9 u0_a223 u0_a223 4096 2026-11-15 02:55 ..
+drwx------ 2 u0_a223 u0_a223 4096 2026-11-15 03:31 flutter_assets
+-rw------- 1 u0_a223 u0_a223    0 2026-11-15 03:31 res_timestamp-1-1794695474690
+
+== JWT (eyJhbGci…) в открытом виде во ВСЕХ файлах приложения (вошли в аккаунт)
+./no_backup/PersistedInstallation.W0RFRkFVTFRd+MToxNzIyMzcwMzQ1MjY6YW5kcm9pZDo2MGM2NjhmNDgxNDBkNjFkN2E4YTBm.json
+→ это файл Firebase Installations SDK (no_backup/PersistedInstallation*.json): токен
+  установки Firebase (FIS), выдаётся Google, не даёт доступа к нашему API.
+  Access/refresh-токены приложения в открытом виде НЕ найдены.
+
+== FCM registration token (fVahcfLjQuOR71xx3pQA…) в файлах приложения
+./shared_prefs/com.google.android.gms.appid.xml
+./no_backup/PersistedInstallation.W0RFRkFVTFRd+MToxNzIyMzcwMzQ1MjY6YW5kcm9pZDo2MGM2NjhmNDgxNDBkNjFkN2E4YTBm.json
+
+== FlutterSharedPreferences.xml: token/refresh/access/password
+НЕ НАЙДЕНО ✔
+
+== FlutterSecureStorage.xml (значения — шифртекст AES, ключ в Android Keystore)
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a901ece1a8f896a7b91ef1…</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">128801c316ff1045075345d4…</string>
+</map>
+
+== alerts.sqlite (история push): что лежит
+files/alerts.sqlite

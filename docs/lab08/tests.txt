@@ -1,0 +1,57 @@
+00:00 +0: loading test/ble/gatt_codec_test.dart
+00:00 +0: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +1: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +2: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +3: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +4: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +5: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +6: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +7: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +8: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +9: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +10: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +11: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +12: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +13: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +14: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +15: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +16: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +17: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +18: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +19: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +20: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +21: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +22: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +23: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +24: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +25: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +26: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +27: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +28: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +29: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +30: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +31: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +32: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +33: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +34: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +35: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +36: test/ble/ble_source_test.dart: подключение и телеметрия connect -> discovery -> notify: температура и влажность декодированы
+00:00 +37: test/ble/ble_source_test.dart: подключение и телеметрия Android GATT 133: две неудачи, третья попытка успешна
+00:00 +38: test/ble/ble_source_test.dart: подключение и телеметрия ретраи исчерпаны -> BleException, состояние failed, без утечки соединения
+00:00 +39: test/ble/ble_source_test.dart: подключение и телеметрия чужое устройство без сервиса 0x181A — profileMismatch без повторов
+00:00 +40: test/ble/ble_source_test.dart: разрешения и адаптер denied -> запрос -> granted: подключение продолжается
+00:01 +41: test/ble/ble_source_test.dart: разрешения и адаптер отказ в диалоге -> permissionDenied, состояние needPermission
+00:01 +42: test/ble/ble_source_test.dart: разрешения и адаптер permanentlyDenied: диалог не показывается, код — «открыть настройки»
+00:01 +43: test/ble/ble_source_test.dart: разрешения и адаптер адаптер выключен -> adapterOff; после включения — автоподключение
+00:01 +44: test/ble/ble_source_test.dart: команды MTU 185: команда реле — одна запись, ack, состояние реле обновлено
+00:01 +45: test/ble/ble_source_test.dart: команды MTU 23: та же команда фрагментируется на несколько записей
+00:01 +46: test/ble/ble_source_test.dart: команды две команды подряд не накладываются (очередь записей)
+00:02 +47: test/ble/ble_source_test.dart: команды нет соединения -> failed сразу, без ожидания таймаута
+00:02 +48: test/ble/ble_source_test.dart: команды неверный ключ: устройство отклоняет команду, реле не переключается
+00:04 +49: test/ble/ble_source_test.dart: команды replay: перехваченный кадр команды повторно не исполняется
+00:04 +50: test/ble/ble_source_test.dart: команды открытая команда на устройство с ключом отклоняется (нет downgrade)
+00:05 +51: test/ble/ble_source_test.dart: потеря связи и закрытие обрыв -> offline + backoff -> автопереподключение -> снова данные
+00:05 +52: test/ble/ble_source_test.dart: потеря связи и закрытие команда в момент обрыва завершается failed, а не висит
+00:06 +53: test/ble/ble_source_test.dart: потеря связи и закрытие stop(): соединение закрыто, подписки освобождены, реконнекта нет
+00:06 +54: test/ble/ble_source_test.dart: репозиторий «Локально»: устройство и показания доходят до стора без backend
+00:07 +55: All tests passed!

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lab 11: ТОЛЬКО debug-сборка (src/debug перекрывает src/main).
+     HTTP к стенду для лаб 4–10 (http://10.0.2.2:8000) и доверие к
+     пользовательским CA — для экспериментов с mitmproxy. В release не попадает. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user"/>
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

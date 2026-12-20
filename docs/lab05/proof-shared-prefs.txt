@@ -1,0 +1,15 @@
+== файлы
+FlutterSecureKeyStorage.xml
+FlutterSecureStorage.xml
+FlutterSharedPreferences.xml
+
+== 1) обычные настройки (FlutterSharedPreferences.xml): ищем token/refresh/access
+НЕ НАЙДЕНО ✔ (токенов в открытом виде нет)
+
+== 2) защищённое хранилище (FlutterSecureStorage.xml): значения зашифрованы AES, ключ в Android Keystore
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="AVZjH4oX3OTiPla9snDGp4q+YQdmC5ZalsxtLN9JoWSl9rSE6cw+qbus43axDE5/G4fvqE5+EWMsU5GsI679SQlEKTADvyBSFc35WGYQOwtQ8CpIPsJS5Am2W7Lhkg==">ATIOl3AZ03IG534QlzuXLp6S…</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a901453511c7b2e525daf1…</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">1288019c172e7c1fc8ab9f5a…</string>
+</map>

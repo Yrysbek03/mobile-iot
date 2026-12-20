@@ -1,0 +1,104 @@
+== Q1: график за 30 дней (агрегат telemetry_1h), как в app/routers/analytics.py
+                                                                                                                                        QUERY PLAN                                                                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=0.15..77.72 rows=32 width=64) (actual time=0.860..1.505 rows=29 loops=1)
+   Buffers: shared hit=36 read=9 dirtied=1
+   ->  Append  (cost=0.15..77.32 rows=32 width=32) (actual time=0.405..1.036 rows=29 loops=1)
+         Buffers: shared hit=36 read=9 dirtied=1
+         ->  Subquery Scan on "*SELECT* 1"  (cost=0.15..15.10 rows=31 width=32) (actual time=0.404..0.802 rows=28 loops=1)
+               Buffers: shared hit=5 read=9 dirtied=1
+               ->  Result  (cost=0.15..14.79 rows=31 width=202) (actual time=0.404..0.797 rows=28 loops=1)
+                     Buffers: shared hit=5 read=9 dirtied=1
+                     ->  Custom Scan (ChunkAppend) on _materialized_hypertable_4  (cost=0.15..14.48 rows=31 width=32) (actual time=0.403..0.792 rows=28 loops=1)
+                           Order: _materialized_hypertable_4.bucket
+                           Chunks excluded during startup: 0
+                           Buffers: shared hit=5 read=9 dirtied=1
+                           ->  Index Scan Backward using _hyper_4_519_chunk_ix_telemetry_1h_series on _hyper_4_519_chunk  (cost=0.15..2.38 rows=1 width=32) (actual time=0.017..0.017 rows=0 loops=1)
+                                 Index Cond: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text) AND (bucket < '2026-12-19 10:00:00+00'::timestamp with time zone) AND (bucket >= (now() - '30 days'::interval)) AND (bucket < now()))
+                                 Buffers: shared read=1
+                           ->  Index Scan Backward using _hyper_4_524_chunk_ix_telemetry_1h_series on _hyper_4_524_chunk  (cost=0.28..6.03 rows=15 width=32) (actual time=0.385..0.429 rows=15 loops=1)
+                                 Index Cond: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text) AND (bucket >= (now() - '30 days'::interval)) AND (bucket < now()))
+                                 Buffers: shared hit=1 read=6
+                           ->  Index Scan Backward using _hyper_4_530_chunk_ix_telemetry_1h_series on _hyper_4_530_chunk  (cost=0.28..6.08 rows=15 width=32) (actual time=0.226..0.340 rows=13 loops=1)
+                                 Index Cond: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text) AND (bucket < '2026-12-19 10:00:00+00'::timestamp with time zone) AND (bucket >= (now() - '30 days'::interval)) AND (bucket < now()))
+                                 Buffers: shared hit=4 read=2 dirtied=1
+         ->  Subquery Scan on "*SELECT* 2"  (cost=62.01..62.05 rows=1 width=32) (actual time=0.230..0.231 rows=1 loops=1)
+               Buffers: shared hit=31
+               ->  GroupAggregate  (cost=62.01..62.04 rows=1 width=65) (actual time=0.229..0.230 rows=1 loops=1)
+                     Group Key: (time_bucket('01:00:00'::interval, telemetry.ts))
+                     Buffers: shared hit=31
+                     ->  Sort  (cost=62.01..62.02 rows=1 width=41) (actual time=0.208..0.214 rows=98 loops=1)
+                           Sort Key: (time_bucket('01:00:00'::interval, telemetry.ts))
+                           Sort Method: quicksort  Memory: 31kB
+                           Buffers: shared hit=31
+                           ->  Result  (cost=2.32..62.00 rows=1 width=41) (actual time=0.041..0.167 rows=98 loops=1)
+                                 Buffers: shared hit=28
+                                 ->  Custom Scan (ChunkAppend) on telemetry  (cost=2.32..61.99 rows=1 width=41) (actual time=0.040..0.155 rows=98 loops=1)
+                                       Chunks excluded during startup: 0
+                                       Buffers: shared hit=28
+                                       ->  Bitmap Heap Scan on _hyper_1_533_chunk  (cost=2.32..61.99 rows=1 width=41) (actual time=0.040..0.144 rows=98 loops=1)
+                                             Recheck Cond: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text) AND (ts >= '2026-12-19 10:00:00+00'::timestamp with time zone))
+                                             Filter: ((time_bucket('01:00:00'::interval, ts) < now()) AND (time_bucket('01:00:00'::interval, ts) >= (now() - '30 days'::interval)))
+                                             Heap Blocks: exact=26
+                                             Buffers: shared hit=28
+                                             ->  Bitmap Index Scan on _hyper_1_533_chunk_ix_telemetry_device_metric_ts  (cost=0.00..2.32 rows=75 width=0) (actual time=0.023..0.023 rows=98 loops=1)
+                                                   Index Cond: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text) AND (ts >= '2026-12-19 10:00:00+00'::timestamp with time zone))
+                                                   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=1398 read=9 dirtied=2
+ Planning Time: 8.287 ms
+ Execution Time: 1.747 ms
+(47 rows)
+
+== Q2: сырые точки за 1 час
+                                                                                   QUERY PLAN                                                                                    
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=0.29..61.30 rows=72 width=48) (actual time=0.044..0.258 rows=98 loops=1)
+   Buffers: shared hit=81
+   ->  Custom Scan (ChunkAppend) on telemetry  (cost=0.29..60.40 rows=72 width=16) (actual time=0.018..0.214 rows=98 loops=1)
+         Order: telemetry.ts
+         Chunks excluded during startup: 0
+         Buffers: shared hit=81
+         ->  Index Scan Backward using _hyper_1_533_chunk_telemetry_ts_idx on _hyper_1_533_chunk  (cost=0.29..60.40 rows=72 width=16) (actual time=0.018..0.206 rows=98 loops=1)
+               Index Cond: ((ts >= (now() - '01:00:00'::interval)) AND (ts < now()))
+               Filter: ((device_id = '45ba2365-d09c-49c4-9d40-4d39b529ff5c'::uuid) AND ((metric)::text = 'temperature'::text))
+               Rows Removed by Filter: 1910
+               Buffers: shared hit=81
+ Planning:
+   Buffers: shared hit=748
+ Planning Time: 2.404 ms
+ Execution Time: 0.304 ms
+(15 rows)
+
+== Q3: pull /sync — команды тенанта после курсора (keyset)
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=33.82..33.95 rows=55 width=294) (actual time=0.337..0.361 rows=200 loops=1)
+   Buffers: shared hit=187
+   InitPlan 1 (returns $0)
+     ->  Index Scan using ix_tenants_slug on tenants  (cost=0.14..2.36 rows=1 width=16) (actual time=0.011..0.011 rows=1 loops=1)
+           Index Cond: ((slug)::text = 't1'::text)
+           Buffers: shared hit=2
+   ->  Sort  (cost=31.45..31.59 rows=55 width=294) (actual time=0.336..0.346 rows=200 loops=1)
+         Sort Key: c.updated_at, ((c.command_id)::text)
+         Sort Method: quicksort  Memory: 134kB
+         Buffers: shared hit=187
+         ->  Hash Join  (cost=5.55..29.86 rows=55 width=294) (actual time=0.086..0.223 rows=215 loops=1)
+               Hash Cond: (c.device_id = d.id)
+               Buffers: shared hit=181
+               ->  Index Scan using ix_commands_updated_at on commands c  (cost=0.28..23.73 rows=214 width=262) (actual time=0.028..0.110 rows=217 loops=1)
+                     Index Cond: ((updated_at <= now()) AND (updated_at >= '2026-12-14 00:00:00+00'::timestamp with time zone))
+                     Filter: (ROW(updated_at, (command_id)::text) > ROW('2026-12-14 00:00:00+00'::timestamp with time zone, ''::text))
+                     Buffers: shared hit=173
+               ->  Hash  (cost=4.85..4.85 rows=34 width=16) (actual time=0.047..0.048 rows=63 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                     Buffers: shared hit=8
+                     ->  Index Scan using ix_devices_tenant_id on devices d  (cost=0.14..4.85 rows=34 width=16) (actual time=0.024..0.037 rows=63 loops=1)
+                           Index Cond: (tenant_id = $0)
+                           Buffers: shared hit=8
+ Planning:
+   Buffers: shared hit=824
+ Planning Time: 2.636 ms
+ Execution Time: 0.455 ms
+(27 rows)
+

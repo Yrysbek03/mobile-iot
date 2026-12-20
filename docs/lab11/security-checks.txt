@@ -1,0 +1,28 @@
+у B: устройство b-dev (73cfadd3-1787-4f85-932a-30ded440f2e6), команда 77d84d1c-b601-4958-8f45-e551f5fb6cdb, алерт 26
+
+PASS  BOLA GET /api/v1/devices/{B-uuid}  HTTP 404
+PASS  BOLA GET /api/v1/devices/b-dev  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/state  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/telemetry  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/telemetry/series?metric=temperature&from=2026-01-01T00:00:00Z  HTTP 404
+PASS  BOLA POST /api/v1/devices/{B-uuid}/commands  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/commands  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/commands/77d84d1c-b601-4958-8f45-e551f5fb6cdb  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/config  HTTP 404
+PASS  BOLA PATCH /api/v1/devices/{B-uuid}/config  HTTP 404
+PASS  BOLA GET /api/v1/devices/{B-uuid}/audit  HTTP 404
+PASS  BOLA DELETE /api/v1/devices/{B-uuid}/claim  HTTP 404
+PASS  BOLA POST /api/v1/alerts/26/ack  HTTP 404
+PASS  BOLA GET /alerts: в списке A нет алертов B  47 алертов у A
+PASS  BOLA GET /devices: в списке A нет устройства B  36 устройств у A
+PASS  BOLA WS subscribe на b-dev отклонён  {"type": "subscribed", "device_ids": [], "rejected": ["b-dev"], "over_limit": []}
+PASS  контроль: сам B своё устройство видит  HTTP 200
+PASS  PATCH от A не изменил конфигурацию B  {}
+PASS  client_ts старше 5 минут → 422 stale_command  HTTP 422 {'detail': {'code': 'stale_command', 'message': 'Время команды отличается от серверного больше чем на 5 минут.'}}
+PASS  client_ts на 10 минут в будущем → 422  HTTP 422
+PASS  повтор того же command_id с тем же телом → та же команда (идемпотентно)  202, 202
+PASS  тот же command_id с ДРУГИМ телом → 409 command_replay  HTTP 409 {'detail': {'code': 'command_replay', 'message': 'command_id уже использован для другой команды.'}}
+PASS  rate limit: не больше 30 команд в минуту на устройство → 429  принято 29, затем 429 ×6 (с учётом команд выше в этой минуте)
+PASS  аудит-лог фиксирует отказы и pin_mismatch  command_rate_limited|12; command_replay|2; command_stale|4; pin_mismatch|3
+
+24/24 проверок прошли

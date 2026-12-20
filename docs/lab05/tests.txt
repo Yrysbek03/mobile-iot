@@ -1,0 +1,11 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/auth/auth_test.dart
+00:00 +0: AuthInterceptor одиночный 401 -> refresh -> повтор с новым токеном
+00:00 +1: AuthInterceptor 5 параллельных 401 -> РОВНО ОДИН refresh (мьютекс), все успешны
+00:00 +2: AuthInterceptor refresh не удался -> onSessionExpired, ошибка 401 наружу, без цикла
+00:00 +3: TokenStore access только в памяти, refresh — в secure storage; clear чистит всё
+00:00 +4: TokenStore ротация: новый refresh заменяет старый
+00:00 +5: reuse detection: сервер отверг refresh (401) -> локальная сессия очищена
+00:00 +6: guard (authRedirect) неавторизован -> /login с сохранением цели
+00:00 +7: guard (authRedirect) неизвестно -> splash; авторизован на /login -> from или /devices
+00:00 +8: guard (authRedirect) deep link myiot://device/d1 -> /devices/d1
+00:00 +9: All tests passed!

@@ -1,0 +1,19 @@
+# 2026-11-10T14:59:21+00:00  device=dev-000 metric=temperature  n=10 запросов на строку
+запрос                      bkt источник                     строк  точек   p50,мс   max,мс   SQL,мс   EXPLAIN       КБ  gzip,КБ проп,%
+## 14a/14b: bucket=auto
+1 ч                         raw telemetry                      687    687     26.8     58.0     3.20     0.503     27.1      4.5    0.0
+24 ч                        15m telemetry_15m                   94     94     14.4     44.3     1.32     0.170      4.3      1.4    0.0
+30 д                         1h telemetry_1h                   714    714     16.0     31.4     1.34     0.783     30.3      7.8    0.0
+1 год                        1d telemetry_1d                   365    365     13.6     15.6     1.32     0.741     16.1      4.3   77.0
+## агрегат (cagg) против GROUP BY по сырым (live)
+24 ч 15m cagg               15m telemetry_15m                   94     94     14.1     14.7     1.09     0.149      4.3      1.4    0.0
+24 ч 15m live               15m telemetry (live GROUP BY)       94     94     16.7     37.4     4.43     4.533      4.3      1.4    0.0
+30 д 1h cagg                 1h telemetry_1h                   714    714     13.3     13.6     1.26     0.646     30.3      7.8    0.0
+30 д 1h live                 1h telemetry (live GROUP BY)      714    714    159.4    170.6   144.82   116.653     30.3      7.9    0.0
+1 год 1d cagg                1d telemetry_1d                   365    365     14.1     16.1     1.37     0.812     16.1      4.3   77.0
+1 год 1d live                1d telemetry (live GROUP BY)      366    366    469.9    806.7   335.88   358.006     16.1      4.3   76.8
+## 14d: raw за 6 ч против агрегата 1m
+6 ч raw (max_points=1000)   raw telemetry                     2614   1000     34.4     89.6    25.28     1.527     39.2      6.0    0.0
+6 ч 1m                       1m telemetry_1m                   361    361     13.8     43.9    17.76     0.480     14.9      3.6    0.0
+## защита: raw за 24 ч
+24 ч raw                   HTTP 422: {"detail":{"code":"raw_range_too_large","message":"Сырые данные отдаются не более чем за 6 часов. Используйте bucket=auto или агрегат.","max_range_sec":21600,"s

@@ -1,0 +1,8 @@
+[Датчики / симулятор] ──MQTT──► [Брокер Mosquitto] ──► [Backend FastAPI] ──► PostgreSQL/Timescale (история)
+   dev-000…dev-004                  пароли + ACL             │      │
+   lab-dev-1                                                 │      └──► Redis (кэш, раздача между копиями)
+                                                             │
+                                          REST /api/v1 ◄─────┤
+                                          WebSocket /ws ◄────┘
+                                                 │
+                                       [Flutter-приложение на Android]

@@ -1,0 +1,24 @@
+== 2026-10-19 04:40:02  backend: http://localhost:8000/api/v1  пользователь: demo@miot.local
+
+1) вход
+POST   /auth/login            → 200
+   access=eyJhbGci…6IgBdg  refresh=eyJhbGci…2bUk6o
+
+== 10c. Прозрачный refresh (то, что AuthInterceptor делает в приложении)
+2) запрос с истёкшим/недействительным access
+GET    /auth/me               → 401
+3) обмен refresh → новая пара токенов
+POST   /auth/refresh          → 200
+   access=eyJhbGci…xWnqeU  refresh=eyJhbGci…gYSK5Q
+4) повтор исходного запроса с новым access
+GET    /auth/me               → 200
+
+== 10d. Reuse detection: повторно предъявляем УЖЕ использованный refresh
+5) тот же старый refresh ещё раз
+POST   /auth/refresh          → 401
+6) новый refresh из шага 3 (после reuse семья должна быть отозвана)
+POST   /auth/refresh          → 401
+
+== итог
+10c ✔ 401 → /auth/refresh → повтор 200
+10d ✔ повторный refresh отклонён (401), вся сессия отозвана

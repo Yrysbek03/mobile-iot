@@ -1,0 +1,2 @@
+00:08 +97 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/golden/device_card_golden_test.dart: DeviceCard golden — dark
+00:09 +98 ~1: All tests passed!

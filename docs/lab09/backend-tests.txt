@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <venv>
+cachedir: .pytest_cache
+rootdir: backend
+collecting ... collected 18 items
+
+tests/test_analytics.py::test_choose_bucket[1800-raw-None] PASSED        [  5%]
+tests/test_analytics.py::test_choose_bucket[3600-raw-None] PASSED        [ 11%]
+tests/test_analytics.py::test_choose_bucket[3601-1m-61] PASSED           [ 16%]
+tests/test_analytics.py::test_choose_bucket[21600-1m-360] PASSED         [ 22%]
+tests/test_analytics.py::test_choose_bucket[86400-15m-96] PASSED         [ 27%]
+tests/test_analytics.py::test_choose_bucket[604800-15m-672] PASSED       [ 33%]
+tests/test_analytics.py::test_choose_bucket[2592000-1h-720] PASSED       [ 38%]
+tests/test_analytics.py::test_choose_bucket[31536000-1d-365] PASSED      [ 44%]
+tests/test_analytics.py::test_choose_bucket_respects_smaller_limit PASSED [ 50%]
+tests/test_analytics.py::test_choose_bucket_beyond_all_aggregates_falls_back_to_1d PASSED [ 55%]
+tests/test_analytics.py::test_lttb_keeps_first_last_and_count PASSED     [ 61%]
+tests/test_analytics.py::test_lttb_keeps_spike_that_every_nth_would_drop PASSED [ 66%]
+tests/test_analytics.py::test_lttb_noop_when_small_or_degenerate PASSED  [ 72%]
+tests/test_analytics.py::test_merge_buckets_preserves_extremes_and_weighted_avg PASSED [ 77%]
+tests/test_analytics.py::test_merge_buckets_does_not_bridge_gaps PASSED  [ 83%]
+tests/test_analytics.py::test_percentiles PASSED                         [ 88%]
+tests/test_analytics.py::test_summarize_missing_ratio_and_avg_hides_spike PASSED [ 94%]
+tests/test_analytics.py::test_summarize_empty_period_is_fully_missing PASSED [100%]
+
+============================== 18 passed in 0.03s ==============================

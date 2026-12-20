@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/realtime/mqtt_source_test.dart
+00:00 +0: подключение: уникальный clientId, подписки с правильными QoS
+00:00 +1: телеметрия: device_id из топика, multi-metric payload, битый payload не рвёт поток
+00:00 +2: retained status / LWT "offline" -> StatusEvent offline
+00:00 +3: формат симулятора курса: {"online":true,"relay":false} и unit "C"/"lux"
+00:00 +4: команда: публикация с command_id (QoS1) -> sent -> acked по ответу
+00:00 +5: нет ответа 15 с -> timeout (а не «выполнено»)
+00:00 +6: обрыв -> backoff -> реконнект; неверный пароль -> без бесконечных попыток
+00:00 +7: All tests passed!

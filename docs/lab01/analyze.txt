@@ -1,0 +1,18 @@
+Analyzing mobile...                                             
+
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/auth/data/auth_remote_datasource.dart:78:18 • use_null_aware_elements
+   info • Unclosed instance of 'Sink'. Try invoking 'close' in the function in which the 'Sink' was created • lib/features/auth/data/mock_auth_repository.dart:11:9 • close_sinks
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:104:13 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:109:13 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:110:13 • use_null_aware_elements
+   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/features/devices/data/datasources/ws_realtime_source.dart:44:49 • unintended_html_in_doc_comment
+   info • Uncancelled instance of 'StreamSubscription'. Try invoking 'cancel' in the function in which the 'StreamSubscription' was created • lib/features/devices/data/datasources/ws_realtime_source.dart:105:31 • cancel_subscriptions
+   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/features/devices/data/dto/device_dto.dart:13:34 • unintended_html_in_doc_comment
+   info • 'cacheExtent' is deprecated and shouldn't be used. Use scrollCacheExtent instead. This feature was deprecated after v3.41.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/devices/presentation/screens/device_list_screen.dart:197:9 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:19:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:20:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:21:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:22:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:23:7 • use_null_aware_elements
+
+14 issues found. (ran in 1.8s)

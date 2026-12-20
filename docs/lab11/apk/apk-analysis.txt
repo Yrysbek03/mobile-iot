@@ -1,0 +1,48 @@
+# APK: release, 2026-11-15 03:41
+
+## 1. Команда силлабуса
+unzip -p obf.apk | strings | grep -ciE 'secret|password|api_key|mqtt' → 120
+(в основном слова фреймворка и кода: obscurePassword, SecretKey, e:mqtt_failed — не секреты;
+ поэтому ниже — поиск конкретных значений, которые были бы утечкой)
+
+## 2. Распакованный obf.apk: конкретные секреты стенда
+  mobile-pass                          0
+  simulator-pass                       0
+  backend-pass                         0
+  demo12345                            0
+  other12345                           0
+  factory-dev-only                     0
+  BEGIN PRIVATE                        0
+  PRIVATE KEY                          15
+  eyJhbGci                             0
+  000102030405060708090a0b0c0d0e0f     6
+  AIza                                 1
+  (AIza… — Firebase API key из google-services.json: идентификатор проекта, не секрет;
+   ограничивается в Google Cloud Console по package name + SHA-1 подписи)
+
+## 3. Слова из грепа силлабуса в libapp.so (obf) — что это на самом деле
+  SecretBox has wrong message authentication code (MAC)
+  SecretBox(
+  SecretKeyData(...)
+  The operation was canceled because ERROR_LOCKOUT occurred too many times. Biometric authentication is disabled until the user unlocks with strong authentication (PIN/Pattern/Password)
+  brieflyShowPassword
+  claim_secret
+  e:mqtt_failed
+  login-password
+  mqtt_ok
+  newPassword
+  password
+  secretKeyData
+  visiblePassword
+
+## 4. Обфускация: размер и читаемость Dart-символов (libapp.so arm64)
+  plain  APK 85004846 Б, libapp.so 8979336 Б; PinningPolicy:1 spkiSha256Base64:1 ProvisioningController:2 AlertsApi:1 SecureEnvelope:2 firebaseBackgroundHandler:1
+  obf    APK 80220718 Б, libapp.so 7472008 Б; PinningPolicy:0 spkiSha256Base64:0 ProvisioningController:0 AlertsApi:0 SecureEnvelope:0 firebaseBackgroundHandler:1
+  firebaseBackgroundHandler остаётся: @pragma('vm:entry-point') сохраняет имя для вызова из Java.
+  Символы для расшифровки стектрейсов: mobile/build/symbols (в репозиторий и в APK не попадают).
+
+## 5. jadx: Java/Kotlin-часть (classes.dex)
+  классов всего: 5317
+  классов приложения kz.enu.almakhan.mobile: 2
+  (логика приложения — Dart AOT в libapp.so, в dex только MainActivity и плагины)
+  URL в dex: "http://ns.adobe.com/xap/1.0/\u0000"

@@ -1,0 +1,22 @@
+== 2026-10-19 05:13:12  ACL-проверка: логин MQTT = dev-000
+
+1) dev-000 подписан на КОМАНДЫ чужого устройства dev-001; backend шлёт dev-001 команду
+   (Mosquitto 2 подтверждает подписку, но по ACL не доставляет чужие сообщения)
+   получено dev-000: 0 → чужие команды не видны ✔
+
+2) dev-000 публикует телеметрию ОТ ИМЕНИ dev-001; наблюдатель backend слушает 6 с
+   доставлено подписчикам: 0 → брокер отбросил подделку ✔
+
+3) контроль: dev-000 публикует СВОЮ телеметрию — она доходит
+   доставлено: 1 ✔
+
+4) анонимное подключение
+   Connection error: Connection Refused: not authorised
+
+== лог брокера (отказы ACL):
+   miot-mosquitto  | 1792368663: Client simulator-42d62788 [172.18.0.4:54421] disconnected: not authorised.
+   miot-mosquitto  | 1792368693: Client simulator-f380b945 [172.18.0.4:33049] disconnected: not authorised.
+   miot-mosquitto  | 1792368723: Client simulator-ad497fc1 [172.18.0.4:34765] disconnected: not authorised.
+   miot-mosquitto  | 1792368753: Client simulator-66085d88 [172.18.0.4:49311] disconnected: not authorised.
+   miot-mosquitto  | 1792368788: Client auto-B141F0F6-072E-140B-73DF-A7E48357C30D [::1:47626] disconnected: not authorised.
+   miot-mosquitto  | 1792368811: Client auto-854B57C2-C8D3-CD14-60E4-9622F0B9979D [::1:36656] disconnected: not authorised.

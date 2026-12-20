@@ -1,0 +1,18 @@
+[
+  {"id": "d1", "name": "Гостиная", "type": "climate", "status": "online", "last_seen_offset_sec": 8,
+   "readings": {"temperature": {"value": 22.4, "unit": "°C"}, "humidity": {"value": 41, "unit": "%"}}},
+  {"id": "d2", "name": "Спальня", "type": "climate", "status": "online", "last_seen_offset_sec": 15,
+   "readings": {"temperature": {"value": 20.1, "unit": "°C"}, "humidity": {"value": 47, "unit": "%"}, "battery": {"value": 83, "unit": "%"}}},
+  {"id": "d3", "name": "Офис — CO₂", "type": "air_quality", "status": "stale", "last_seen_offset_sec": 420,
+   "readings": {"co2": {"value": 912, "unit": "ppm"}, "temperature": {"value": 23.8, "unit": "°C"}}},
+  {"id": "d4", "name": "Теплица", "type": "sensor", "status": "offline", "last_seen_offset_sec": 86400,
+   "readings": {"soil_moisture": {"value": null, "unit": "%"}, "temperature": {"value": null, "unit": "°C"}}},
+  {"id": "d5", "name": "Насос полива", "type": "relay", "status": "online", "last_seen_offset_sec": 4,
+   "readings": {"power": {"value": 120.5, "unit": "W"}}, "actuator_on": true},
+  {"id": "d6", "name": "Счётчик щита", "type": "energy", "status": "online", "last_seen_offset_sec": 3,
+   "readings": {"power": {"value": 1830, "unit": "W"}, "energy": {"value": 412.7, "unit": "kWh"}, "voltage": {"value": 229.4, "unit": "V"}}},
+  {"id": "d7", "name": "Обогреватель", "type": "relay", "status": "stale", "last_seen_offset_sec": 900,
+   "readings": {"power": {"value": 0, "unit": "W"}}, "actuator_on": false},
+  {"id": "d8", "name": "Новое устройство", "type": "new_gadget_v2", "status": "provisioning",
+   "readings": {}}
+]

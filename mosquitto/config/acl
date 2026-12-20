@@ -1,0 +1,40 @@
+# Lab 6 ACL. Схема топиков: tenants/{tenant}/devices/{device_id}/{telemetry|status|commands/req|commands/res}
+#
+# Устройства: логин MQTT = device_id (%u). Устройство пишет ТОЛЬКО свою
+# телеметрию/статус и читает ТОЛЬКО свои команды. Скомпрометированное
+# устройство не может читать чужие топики.
+pattern write tenants/+/devices/%u/telemetry
+pattern write tenants/+/devices/%u/status
+pattern read  tenants/+/devices/%u/commands/req
+pattern write tenants/+/devices/%u/commands/res
+pattern write tenants/+/devices/%u/config/reported
+pattern read  tenants/+/devices/%u/config/desired
+
+# Lab 10: устройство ДО привязки знает только свой device_id (= MQTT client_id).
+# %c — client_id: пишет только свой hello, читает только своё назначение.
+pattern write provisioning/%c/hello
+pattern read  provisioning/%c/assign
+
+# Backend ingest: читает всё своего тенанта, может публиковать команды.
+user backend
+topic read  tenants/#
+topic write tenants/+/devices/+/commands/req
+topic write tenants/+/devices/+/config/desired
+topic read  provisioning/+/hello
+topic write provisioning/+/assign
+
+# Мобильный клиент тенанта t1 (Lab 6: прямое подключение — только учебно).
+user mobile
+topic read  tenants/t1/devices/+/telemetry
+topic read  tenants/t1/devices/+/status
+topic read  tenants/t1/devices/+/commands/res
+topic write tenants/t1/devices/+/commands/req
+
+# Симулятор из шаблона, если он подключается одним логином за все устройства
+user simulator
+topic write tenants/+/devices/+/telemetry
+topic write tenants/+/devices/+/status
+topic read  tenants/+/devices/+/commands/req
+topic write tenants/+/devices/+/commands/res
+topic write tenants/+/devices/+/config/reported
+topic read  tenants/+/devices/+/config/desired

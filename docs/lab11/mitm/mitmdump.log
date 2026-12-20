@@ -1,0 +1,1539 @@
+[03:39:47.419] HTTP(S) proxy listening at *:8081.
+[03:39:54.262][127.0.0.1:60478] client connect
+[03:39:54.270][127.0.0.1:60478] server connect localhost:8000 ([::1]:8000)
+127.0.0.1:60478: POST http://localhost:8000/api/v1/auth/login
+    user-agent: Dart/3.13 (dart:io)
+    content-type: application/json
+    accept-encoding: gzip
+    content-length: 50
+    x-scenario: A-http
+    host: localhost:8000
+
+    {
+        "email": "demo@miot.local",
+        "password": "demo12345"
+    }
+
+ << 200 OK 787b
+    date: Sat, 14 Nov 2026 22:39:53 GMT
+    server: uvicorn
+    content-length: 787
+    content-type: application/json
+
+    {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiYzI1N2U0ZTk1MWNjNGVmMGIxNDc2ZjdjNjRkMmE5NGEifQ.wmZzf6EBwgbBV-dm-ijr4gpGfu_79M_laieJhXsZP8s",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk0Njk1OTk0LCJleHAiOjE3OTcyODc5OTQsImp0aSI6IjJkOWZhOWQ4MzA2MzQyODM4MzhiNGQ5YzQ4NzFiMjBmIiwiZmFtIjoiZjU0MjU2YzA4MWU1NGE3YTg0YWUxOWNlNjM3MTU3NWQifQ.qWEPTZHyibTuOByRAet4ptPCpAanMC0jv8l7-OO3HQo",
+        "token_type": "bearer",
+        "expires_in": 900
+    }
+
+127.0.0.1:60478: GET http://localhost:8000/api/v1/devices
+    user-agent: Dart/3.13 (dart:io)
+    accept-encoding: gzip
+    authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiYzI1N2U0ZTk1MWNjNGVmMGIxNDc2ZjdjNjRkMmE5NGEifQ.wmZzf6EBwgbBV-dm-ijr4gpGfu_79M_laieJhXsZP8s
+    x-scenario: A-http
+    host: localhost:8000
+
+ << 200 OK 11.7k
+    date: Sat, 14 Nov 2026 22:39:53 GMT
+    server: uvicorn
+    content-length: 11973
+    content-type: application/json
+
+    {
+        "items": [
+            {
+                "id": "e0f92e56-f1d0-407b-b161-27b9ca13182a",
+                "device_key": "alert-dev",
+                "name": "Котельная",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T20:42:36.079000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "45ba2365-d09c-49c4-9d40-4d39b529ff5c",
+                "device_key": "dev-000",
+                "name": "dev-000",
+                "profile": "env",
+                "online": true,
+                "relay": true,
+                "last_seen": "2026-11-14T22:39:31.936205Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "8469dd75-1f61-4664-b0a5-b6542f0d02cd",
+                "device_key": "dev-001",
+                "name": "dev-001",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:39:31.712407Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2046ab1c-3039-450f-91fd-f522aae4b8d2",
+                "device_key": "dev-002",
+                "name": "dev-002",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.715132Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "83b59b63-75b8-49aa-8c4d-b8dd2e514e50",
+                "device_key": "dev-003",
+                "name": "dev-003",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.716555Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "e1c68110-cc3b-4f1e-ba1c-02638874a0f8",
+                "device_key": "dev-004",
+                "name": "dev-004",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.718098Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "b322990f-e379-4f29-aad7-9e45654cd96a",
+                "device_key": "lab-dev-1",
+                "name": "lab-dev-1",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T22:34:32.324197Z",
+                "config_desired": {},
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "eb80248b-19dd-4b37-bcd2-d631696de04b",
+                "device_key": "p-139540d01a",
+                "name": "p-139540d01a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:21:51.377000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 3,
+                    "applied_at": "2026-11-14T20:21:38.736Z",
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2186c0fd-c0f4-4466-8172-8a8e693ad291",
+                "device_key": "p-181b11f1c3",
+                "name": "p-181b11f1c3",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:34.633000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "error": "interval_out_of_range",
+                    "version": 2,
+                    "rejected_version": 3,
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "1e41c841-b37f-4b7b-96f6-08c9b76ec028",
+                "device_key": "p-1e41c841b3",
+                "name": "Датчик климата C028",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": null,
+                "config_desired": {
+                    "version": 1,
+                    "telemetry_interval": 10
+                },
+                "config_reported": {},
+                "model": "ENV-1",
+                "room": null,
+                "claimed_at": "2026-11-14T20:11:43.539103Z"
+            },
+            {
+                "id": "fd8b7a7d-69fe-4644-8bb9-c632f95eefd4",
+                "device_key": "p-3ad0f6cbea",
+                "name": "p-3ad0f6cbea",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:20:10.825000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:17:10.906Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "4fd20a25-cd63-40ab-8ea6-6619bd41b1c2",
+                "device_key": "p-3b20a9af0a",
+                "name": "p-3b20a9af0a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:53.436000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:53.202Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a5f1c550-f07c-4513-bc45-5ae8850f2a6d",
+                "device_key": "p-3d345355fe",
+                "name": "p-3d345355fe",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:22.461000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:22.373Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "1a010a34-f40d-438a-8e5e-d9ee58daeebb",
+                "device_key": "p-514016316a",
+                "name": "p-514016316a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:56.073000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:55.939Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "bc11b167-ffb4-487d-a1cd-e1ce94849291",
+                "device_key": "p-6794cb9c62",
+                "name": "p-6794cb9c62",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:10:04.037000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:10:03.911Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "bb00e22b-3505-4ba5-b66c-74b4b1e9ed45",
+                "device_key": "p-777662cd4e",
+                "name": "p-777662cd4e",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:10:01.407000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:10:01.275Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "97f35813-b20c-4a36-9160-f09438f51032",
+                "device_key": "p-89666d73de",
+                "name": "p-89666d73de",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:19.875000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:19.752Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "5d82c92f-d535-4f6f-8945-678cac1990db",
+                "device_key": "p-94e9cdf9b8",
+                "name": "p-94e9cdf9b8",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:55.527000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:55.498Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a45fd970-7a6a-44c1-a581-b9c105f59e61",
+                "device_key": "p-a45fd9707a",
+                "name": "Датчик климата 9E61",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": null,
+                "config_desired": {
+                    "version": 1,
+                    "telemetry_interval": 10
+                },
+                "config_reported": {},
+                "model": "ENV-1",
+                "room": null,
+                "claimed_at": "2026-11-14T19:58:47.362849Z"
+            },
+            {
+                "id": "f7f811b9-63d6-48f1-8f35-44011ea7e0c2",
+                "device_key": "p-bca93adf1d",
+                "name": "p-bca93adf1d",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:59.310000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:59.290Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2b397712-3fff-489e-9749-fc1988c7c1c8",
+                "device_key": "p-bd2fb0ba0c",
+                "name": "p-bd2fb0ba0c",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:58.666000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:58.570Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a5a34845-509d-41f9-b7ec-9de5386be36a",
+                "device_key": "p-cccae34929",
+                "name": "p-cccae34929",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:17.249000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:17.144Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "96449f53-190c-4158-a845-788035e4a9b8",
+                "device_key": "p-cdb2969252",
+                "name": "p-cdb2969252",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:14.643000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:14.532Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "6df108a0-0a43-4207-bce5-c2fb4679470c",
+                "device_key": "p-ce8fdc886b",
+                "name": "p-ce8fdc886b",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:57.395000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:57.373Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c1204674-3cc1-4e0b-a6c5-485011232298",
+                "device_key": "p-d438ef9826",
+                "name": "p-d438ef9826",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:12.033000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:11.898Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a8027635-2415-4395-904e-fcab4c03dfac",
+                "device_key": "p-e02e105259",
+                "name": "p-e02e105259",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T19:58:38.039000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "error": "interval_out_of_range",
+                    "version": 2,
+                    "rejected_version": 3,
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "720ec96a-cd8a-44d2-8812-706ac9d1a363",
+                "device_key": "p-e53eb0a184",
+                "name": "p-e53eb0a184",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:01.223000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:01.192Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c21cf0e8-2044-4a91-aaca-60cd017eaefb",
+                "device_key": "p-f8d972ba9a",
+                "name": "p-f8d972ba9a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:03.231000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:03.202Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "399ca5d5-4ec9-4941-9cd7-d97f3ee5ac3d",
+                "device_key": "push-banner",
+                "name": "push-banner",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:30:06.603000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c398afb6-8322-4682-9754-d08c2395f71b",
+                "device_key": "push-banner2",
+                "name": "push-banner2",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:30:26.437000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "9bd20ac3-e7a2-409b-95e8-2266c16602c7",
+                "device_key": "push-banner3",
+                "name": "push-banner3",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:31:34.853000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "9f14ba84-d269-40bf-89c5-5184ecbf454c",
+                "device_key": "push-banner4",
+                "name": "push-banner4",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:31:50.826000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "70098f99-f106-43d1-b710-48a2e3f20ea0",
+                "device_key": "push-bg",
+                "name": "push-bg",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:01:58.204000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "eeb1afb9-9498-4cd4-9385-796bd228039b",
+                "device_key": "push-fg",
+                "name": "push-fg",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:06:58.077000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "fd6e0353-d8b8-4120-aa75-5773a7e75043",
+                "device_key": "push-logout",
+                "name": "push-logout",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:33:30.517000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "86277394-6880-4fd1-8cf2-cbbc7c366df2",
+                "device_key": "push-tap",
+                "name": "push-tap",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:39:27.850000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "b9a57964-7fd3-4e7c-905c-81e644b38117",
+                "device_key": "push-term",
+                "name": "push-term",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:04:43.466000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            }
+        ],
+        "total": 37
+    }
+    (cut off)
+
+127.0.0.1:60478: POST http://localhost:8000/api/v1/devices/dev-000/commands
+    user-agent: Dart/3.13 (dart:io)
+    accept-encoding: gzip
+    content-length: 79
+    host: localhost:8000
+    x-scenario: A-http
+    authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiYzI1N2U0ZTk1MWNjNGVmMGIxNDc2ZjdjNjRkMmE5NGEifQ.wmZzf6EBwgbBV-dm-ijr4gpGfu_79M_laieJhXsZP8s
+    content-type: application/json
+
+    {
+        "type": "relay",
+        "params": {
+            "on": true
+        },
+        "client_ts": "2026-11-14T22:39:54.610793Z"
+    }
+
+ << 202 Accepted 245b
+    date: Sat, 14 Nov 2026 22:39:53 GMT
+    server: uvicorn
+    content-length: 245
+    content-type: application/json
+
+    {
+        "command_id": "2dfcdbf2-92f0-4713-b58c-3132ee1c035e",
+        "device_id": "45ba2365-d09c-49c4-9d40-4d39b529ff5c",
+        "type": "relay",
+        "params": {
+            "on": true
+        },
+        "status": "pending",
+        "result": null,
+        "ttl_sec": 60,
+        "created_at": "2026-11-14T22:39:54.614657Z",
+        "acked_at": null
+    }
+
+[03:39:54.655][127.0.0.1:60481] client connect
+[03:39:54.657][127.0.0.1:60481] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:60481: POST https://localhost:8443/api/v1/auth/login
+    user-agent: Dart/3.13 (dart:io)
+    content-type: application/json
+    accept-encoding: gzip
+    content-length: 50
+    x-scenario: B-https-no-pin
+    host: localhost:8443
+
+    {
+        "email": "demo@miot.local",
+        "password": "demo12345"
+    }
+
+ << 200 OK 787b
+    Alt-Svc: h3=":8443"; ma=2592000
+    Content-Length: 787
+    Content-Type: application/json
+    Date: Sat, 14 Nov 2026 22:39:53 GMT
+    Server: uvicorn
+    Strict-Transport-Security: max-age=31536000
+    Via: 1.1 Caddy
+
+    {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiNTcyZjI3YTlhZTUzNDZkMWIxNWZjOGM1ZjY5ZGZhMzAifQ.Udvs7hfjThc1oA0rh4d0E5qHr8i7KJCg6prjk-j2T10",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk0Njk1OTk0LCJleHAiOjE3OTcyODc5OTQsImp0aSI6IjZlZDY1NWQ2YWNkNjRiYTRiNGJhZGQyNTdjYjNjN2ExIiwiZmFtIjoiNjY0MGZmOGIxYTFkNGJmNmI1OTc1ZDgzOWMyZDNiY2MifQ.cCCp5KkhaNFycVbeyUMTZsYC1PH6Tvt6Fd5bJbYv1fE",
+        "token_type": "bearer",
+        "expires_in": 900
+    }
+
+[03:39:54.965][127.0.0.1:60483] client connect
+[03:39:54.968][127.0.0.1:60483] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:60483: GET https://localhost:8443/api/v1/devices
+    user-agent: Dart/3.13 (dart:io)
+    accept-encoding: gzip
+    authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiNTcyZjI3YTlhZTUzNDZkMWIxNWZjOGM1ZjY5ZGZhMzAifQ.Udvs7hfjThc1oA0rh4d0E5qHr8i7KJCg6prjk-j2T10
+    x-scenario: B-https-no-pin
+    host: localhost:8443
+
+ << 200 OK 11.7k
+    Alt-Svc: h3=":8443"; ma=2592000
+    Content-Length: 11973
+    Content-Type: application/json
+    Date: Sat, 14 Nov 2026 22:39:54 GMT
+    Server: uvicorn
+    Strict-Transport-Security: max-age=31536000
+    Via: 1.1 Caddy
+
+    {
+        "items": [
+            {
+                "id": "e0f92e56-f1d0-407b-b161-27b9ca13182a",
+                "device_key": "alert-dev",
+                "name": "Котельная",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T20:42:36.079000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "45ba2365-d09c-49c4-9d40-4d39b529ff5c",
+                "device_key": "dev-000",
+                "name": "dev-000",
+                "profile": "env",
+                "online": true,
+                "relay": true,
+                "last_seen": "2026-11-14T22:39:54.844680Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "8469dd75-1f61-4664-b0a5-b6542f0d02cd",
+                "device_key": "dev-001",
+                "name": "dev-001",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:39:31.712407Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2046ab1c-3039-450f-91fd-f522aae4b8d2",
+                "device_key": "dev-002",
+                "name": "dev-002",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.715132Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "83b59b63-75b8-49aa-8c4d-b8dd2e514e50",
+                "device_key": "dev-003",
+                "name": "dev-003",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.716555Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "e1c68110-cc3b-4f1e-ba1c-02638874a0f8",
+                "device_key": "dev-004",
+                "name": "dev-004",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T21:42:47.718098Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 0,
+                    "threshold_high": 30.0,
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "b322990f-e379-4f29-aad7-9e45654cd96a",
+                "device_key": "lab-dev-1",
+                "name": "lab-dev-1",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T22:34:32.324197Z",
+                "config_desired": {},
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "eb80248b-19dd-4b37-bcd2-d631696de04b",
+                "device_key": "p-139540d01a",
+                "name": "p-139540d01a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:21:51.377000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 3,
+                    "applied_at": "2026-11-14T20:21:38.736Z",
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2186c0fd-c0f4-4466-8172-8a8e693ad291",
+                "device_key": "p-181b11f1c3",
+                "name": "p-181b11f1c3",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:34.633000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "error": "interval_out_of_range",
+                    "version": 2,
+                    "rejected_version": 3,
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "1e41c841-b37f-4b7b-96f6-08c9b76ec028",
+                "device_key": "p-1e41c841b3",
+                "name": "Датчик климата C028",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": null,
+                "config_desired": {
+                    "version": 1,
+                    "telemetry_interval": 10
+                },
+                "config_reported": {},
+                "model": "ENV-1",
+                "room": null,
+                "claimed_at": "2026-11-14T20:11:43.539103Z"
+            },
+            {
+                "id": "fd8b7a7d-69fe-4644-8bb9-c632f95eefd4",
+                "device_key": "p-3ad0f6cbea",
+                "name": "p-3ad0f6cbea",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:20:10.825000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:17:10.906Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "4fd20a25-cd63-40ab-8ea6-6619bd41b1c2",
+                "device_key": "p-3b20a9af0a",
+                "name": "p-3b20a9af0a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:53.436000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:53.202Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a5f1c550-f07c-4513-bc45-5ae8850f2a6d",
+                "device_key": "p-3d345355fe",
+                "name": "p-3d345355fe",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:22.461000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:22.373Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "1a010a34-f40d-438a-8e5e-d9ee58daeebb",
+                "device_key": "p-514016316a",
+                "name": "p-514016316a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:56.073000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:55.939Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "bc11b167-ffb4-487d-a1cd-e1ce94849291",
+                "device_key": "p-6794cb9c62",
+                "name": "p-6794cb9c62",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:10:04.037000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:10:03.911Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "bb00e22b-3505-4ba5-b66c-74b4b1e9ed45",
+                "device_key": "p-777662cd4e",
+                "name": "p-777662cd4e",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:10:01.407000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:10:01.275Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "97f35813-b20c-4a36-9160-f09438f51032",
+                "device_key": "p-89666d73de",
+                "name": "p-89666d73de",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:19.875000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:19.752Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "5d82c92f-d535-4f6f-8945-678cac1990db",
+                "device_key": "p-94e9cdf9b8",
+                "name": "p-94e9cdf9b8",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:55.527000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:55.498Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a45fd970-7a6a-44c1-a581-b9c105f59e61",
+                "device_key": "p-a45fd9707a",
+                "name": "Датчик климата 9E61",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": null,
+                "config_desired": {
+                    "version": 1,
+                    "telemetry_interval": 10
+                },
+                "config_reported": {},
+                "model": "ENV-1",
+                "room": null,
+                "claimed_at": "2026-11-14T19:58:47.362849Z"
+            },
+            {
+                "id": "f7f811b9-63d6-48f1-8f35-44011ea7e0c2",
+                "device_key": "p-bca93adf1d",
+                "name": "p-bca93adf1d",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:59.310000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:59.290Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "2b397712-3fff-489e-9749-fc1988c7c1c8",
+                "device_key": "p-bd2fb0ba0c",
+                "name": "p-bd2fb0ba0c",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:09:58.666000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:09:58.570Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a5a34845-509d-41f9-b7ec-9de5386be36a",
+                "device_key": "p-cccae34929",
+                "name": "p-cccae34929",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:17.249000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:17.144Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "96449f53-190c-4158-a845-788035e4a9b8",
+                "device_key": "p-cdb2969252",
+                "name": "p-cdb2969252",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:14.643000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:14.532Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "6df108a0-0a43-4207-bce5-c2fb4679470c",
+                "device_key": "p-ce8fdc886b",
+                "name": "p-ce8fdc886b",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:11:57.395000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:11:57.373Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c1204674-3cc1-4e0b-a6c5-485011232298",
+                "device_key": "p-d438ef9826",
+                "name": "p-d438ef9826",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:12.033000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:11.898Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "a8027635-2415-4395-904e-fcab4c03dfac",
+                "device_key": "p-e02e105259",
+                "name": "p-e02e105259",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T19:58:38.039000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "error": "interval_out_of_range",
+                    "version": 2,
+                    "rejected_version": 3,
+                    "telemetry_interval": 5
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "720ec96a-cd8a-44d2-8812-706ac9d1a363",
+                "device_key": "p-e53eb0a184",
+                "name": "p-e53eb0a184",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:01.223000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:01.192Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c21cf0e8-2044-4a91-aaca-60cd017eaefb",
+                "device_key": "p-f8d972ba9a",
+                "name": "p-f8d972ba9a",
+                "profile": "env",
+                "online": false,
+                "relay": false,
+                "last_seen": "2026-11-14T20:12:03.231000Z",
+                "config_desired": {},
+                "config_reported": {
+                    "version": 1,
+                    "applied_at": "2026-11-14T20:12:03.202Z",
+                    "telemetry_interval": 10
+                },
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "399ca5d5-4ec9-4941-9cd7-d97f3ee5ac3d",
+                "device_key": "push-banner",
+                "name": "push-banner",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:30:06.603000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "c398afb6-8322-4682-9754-d08c2395f71b",
+                "device_key": "push-banner2",
+                "name": "push-banner2",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:30:26.437000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "9bd20ac3-e7a2-409b-95e8-2266c16602c7",
+                "device_key": "push-banner3",
+                "name": "push-banner3",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:31:34.853000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "9f14ba84-d269-40bf-89c5-5184ecbf454c",
+                "device_key": "push-banner4",
+                "name": "push-banner4",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:31:50.826000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "70098f99-f106-43d1-b710-48a2e3f20ea0",
+                "device_key": "push-bg",
+                "name": "push-bg",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:01:58.204000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "eeb1afb9-9498-4cd4-9385-796bd228039b",
+                "device_key": "push-fg",
+                "name": "push-fg",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:06:58.077000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "fd6e0353-d8b8-4120-aa75-5773a7e75043",
+                "device_key": "push-logout",
+                "name": "push-logout",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:33:30.517000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "86277394-6880-4fd1-8cf2-cbbc7c366df2",
+                "device_key": "push-tap",
+                "name": "push-tap",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:39:27.850000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            },
+            {
+                "id": "b9a57964-7fd3-4e7c-905c-81e644b38117",
+                "device_key": "push-term",
+                "name": "push-term",
+                "profile": "env",
+                "online": true,
+                "relay": false,
+                "last_seen": "2026-11-14T22:04:43.466000Z",
+                "config_desired": {
+                    "version": 1,
+                    "threshold_high": 30.0
+                },
+                "config_reported": {},
+                "model": null,
+                "room": null,
+                "claimed_at": null
+            }
+        ],
+        "total": 37
+    }
+    (cut off)
+
+[03:39:55.004][127.0.0.1:60485] client connect
+[03:39:55.009][127.0.0.1:60485] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:60485: POST https://localhost:8443/api/v1/devices/dev-000/commands
+    user-agent: Dart/3.13 (dart:io)
+    accept-encoding: gzip
+    content-length: 79
+    host: localhost:8443
+    x-scenario: B-https-no-pin
+    authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTQsImV4cCI6MTc5NDY5Njg5NCwianRpIjoiNTcyZjI3YTlhZTUzNDZkMWIxNWZjOGM1ZjY5ZGZhMzAifQ.Udvs7hfjThc1oA0rh4d0E5qHr8i7KJCg6prjk-j2T10
+    content-type: application/json
+
+    {
+        "type": "relay",
+        "params": {
+            "on": true
+        },
+        "client_ts": "2026-11-14T22:39:55.002926Z"
+    }
+
+ << 202 Accepted 245b
+    Alt-Svc: h3=":8443"; ma=2592000
+    Content-Length: 245
+    Content-Type: application/json
+    Date: Sat, 14 Nov 2026 22:39:54 GMT
+    Server: uvicorn
+    Strict-Transport-Security: max-age=31536000
+    Via: 1.1 Caddy
+
+    {
+        "command_id": "3b67c7a1-aa2e-4e11-8ef3-1ab337cc7274",
+        "device_id": "45ba2365-d09c-49c4-9d40-4d39b529ff5c",
+        "type": "relay",
+        "params": {
+            "on": true
+        },
+        "status": "pending",
+        "result": null,
+        "ttl_sec": 60,
+        "created_at": "2026-11-14T22:39:55.081493Z",
+        "acked_at": null
+    }
+
+[03:39:55.149][127.0.0.1:60487] client connect
+[03:39:55.150][127.0.0.1:60487] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:60487: POST https://localhost:8443/api/v1/auth/login
+    user-agent: Dart/3.13 (dart:io)
+    content-type: application/json
+    accept-encoding: gzip
+    content-length: 50
+    x-scenario: C-pin-after-request
+    host: localhost:8443
+
+    {
+        "email": "demo@miot.local",
+        "password": "demo12345"
+    }
+
+ << 200 OK 787b
+    Alt-Svc: h3=":8443"; ma=2592000
+    Content-Length: 787
+    Content-Type: application/json
+    Date: Sat, 14 Nov 2026 22:39:54 GMT
+    Server: uvicorn
+    Strict-Transport-Security: max-age=31536000
+    Via: 1.1 Caddy
+
+    {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQ2OTU5OTUsImV4cCI6MTc5NDY5Njg5NSwianRpIjoiMDYzOGRhMTlmNTBiNDIxNGEwYzgxZmE5ZWY3OGFmNjIifQ._jZsCVIV-sXxbrzBnlkhfRsKNFz62eFKm0B7Q5PVnz8",
+        "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZjM2ZTI1MS1mMzBjLTQxY2MtODhlZi04N2U3Y2UxZGY2NTUiLCJ0ZW5hbnQiOiJmOTg4MjU1Yi03ZDY3LTQ3NmMtODI4OS1kNjdkNmFjNGNkZTYiLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk0Njk1OTk1LCJleHAiOjE3OTcyODc5OTUsImp0aSI6ImJiYTI3MTBhNjY1NjQwNjE4ZmU5NmZiNTdlYzcyYzc5IiwiZmFtIjoiMTc1OTkxMDNhNTg5NDQyMGEzYmRhN2YxMGM1MzZhMjEifQ.Sz1L7ILV6UVU12qLhzArK0tLpXQb6VlCsvvRVfnG_UI",
+        "token_type": "bearer",
+        "expires_in": 900
+    }
+
+[03:39:55.433][127.0.0.1:60489] client connect
+[03:39:55.435][127.0.0.1:60489] server connect localhost:8443 ([::1]:8443)
+[03:39:55.476][127.0.0.1:60489] Client TLS handshake failed. The client disconnected during the handshake. If this happens consistently for localhost, this may indicate that the client does not trust the proxy's certificate.
+[03:39:55.476][127.0.0.1:60489] client disconnect
+[03:39:55.477][127.0.0.1:60489] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.483][127.0.0.1:60491] client connect
+[03:39:55.485][127.0.0.1:60491] server connect localhost:8443 ([::1]:8443)
+[03:39:55.494][127.0.0.1:60491] Client TLS handshake failed. The client disconnected during the handshake. If this happens consistently for localhost, this may indicate that the client does not trust the proxy's certificate.
+[03:39:55.495][127.0.0.1:60491] client disconnect
+[03:39:55.495][127.0.0.1:60491] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.900][127.0.0.1:60487] client disconnect
+[03:39:55.901][127.0.0.1:60485] client disconnect
+[03:39:55.902][127.0.0.1:60483] client disconnect
+[03:39:55.902][127.0.0.1:60481] client disconnect
+[03:39:55.902][127.0.0.1:60478] client disconnect
+[03:39:55.902][127.0.0.1:60487] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.902][127.0.0.1:60485] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.903][127.0.0.1:60483] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.903][127.0.0.1:60481] server disconnect localhost:8443 ([::1]:8443)
+[03:39:55.903][127.0.0.1:60478] server disconnect localhost:8000 ([::1]:8000)

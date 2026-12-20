@@ -1,0 +1,32 @@
+Starting: Intent { act=android.intent.action.VIEW dat=myiot://device/... pkg=kz.enu.almakhan.mobile }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: kz.enu.almakhan.mobile/.MainActivity
+TotalTime: 0
+WaitTime: 35
+Complete
+Starting: Intent { act=android.intent.action.VIEW dat=myiot://device/... pkg=kz.enu.almakhan.mobile }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: kz.enu.almakhan.mobile/.MainActivity
+TotalTime: 0
+WaitTime: 20
+Complete
+Starting: Intent { act=android.intent.action.VIEW dat=myiot://device/... pkg=kz.enu.almakhan.mobile }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: kz.enu.almakhan.mobile/.MainActivity
+TotalTime: 0
+WaitTime: 22
+Complete
+Starting: Intent { act=android.intent.action.VIEW dat=myiot://device/... pkg=kz.enu.almakhan.mobile }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: kz.enu.almakhan.mobile/.MainActivity
+TotalTime: 0
+WaitTime: 27
+Complete

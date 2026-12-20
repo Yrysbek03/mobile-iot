@@ -1,0 +1,16 @@
+[A-http] ПЕРЕХВАЧЕНО: login 200, устройств 37, команда отправлена
+[B-https-no-pin] ПЕРЕХВАЧЕНО: login 200, устройств 37, команда отправлена
+[C-pin-after-request] ОТКАЗ: badCertificate — Instance of '_X509CertificateImpl'
+[D-pin-in-handshake] ОТКАЗ: unknown — HandshakeException: Handshake error in client (OS Error: 
+[D] pin_mismatch: host=localhost, увиденный пин AiuF+Yo4yVHEovn0/+xs1/i2GMRblROaJKL0EfLEZiY=; ожидались bdDAr2AjVIK/l6DeZ2iv/vz3g/rMgMCJJ1l442Vnuec= | uno2H3ZNDd3NQE1Q4f3d2syuhwQue6xCE9twaebcnOk=
+[D2 wss] ОТКАЗ: HandshakeException: Handshake error in client (OS Error: 
+[E] прямое HTTPS-соединение: пин совпал; отправлено событий pin_mismatch: 2
+[ротация] сервер на запасном ключе: HTTP 200 — приложение работает
+пин сервера: bdDAr2AjVIK/l6DeZ2iv/vz3g/rMgMCJJ1l442Vnuec= (основной в приложении: bdDAr2AjVIK/l6DeZ2iv/vz3g/rMgMCJJ1l442Vnuec=)
+00:01 +8: All tests passed!
+
+== что досталось атакующему (журнал mitmdump, по заголовку X-Scenario)
+  A-http                 запросов: 3, пароль: 1, Bearer-токен: 2
+  B-https-no-pin         запросов: 3, пароль: 1, Bearer-токен: 2
+  C-pin-after-request    запросов: 1, пароль: 1, Bearer-токен: 0
+  D-pin-in-handshake     запросов: 0, пароль: 0, Bearer-токен: 0

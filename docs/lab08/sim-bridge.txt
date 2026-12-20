@@ -1,0 +1,18 @@
+GATT-over-TCP: 0.0.0.0:8766, имя MIoT-EnvSensor, серийный MIOT-ENV-0001, max MTU 23, команды AES-GCM
+===== периферия max MTU 23
+[cmd] aaaaaaaa: реле -> ВКЛ
+[cmd] bbbbbbbb: реле -> ВЫКЛ
+[tcp] ('127.0.0.1', 50638) отключился
+MTU=23, команда зашифрована AES-GCM и принята Python-стороной
+[cmd] отклонено: bad_auth
+[tcp] ('127.0.0.1', 50639) отключился
+00:02 +2: All tests passed!
+GATT-over-TCP: 0.0.0.0:8766, имя MIoT-EnvSensor, серийный MIOT-ENV-0001, max MTU 247, команды AES-GCM
+===== периферия max MTU 247
+[cmd] aaaaaaaa: реле -> ВКЛ
+[cmd] bbbbbbbb: реле -> ВЫКЛ
+[tcp] ('127.0.0.1', 50644) отключился
+MTU=185, команда зашифрована AES-GCM и принята Python-стороной
+[cmd] отклонено: bad_auth
+[tcp] ('127.0.0.1', 50654) отключился
+00:02 +2: All tests passed!

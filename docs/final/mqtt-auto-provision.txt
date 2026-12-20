@@ -1,0 +1,8 @@
+MQTT_AUTO_PROVISION — проверка на стенде 2026-12-20 02:19
+
+1) MQTT_AUTO_PROVISION=true (стенд по умолчанию): dev-007 (учётка dev-007) публикует в tenants/t2/devices/dev-007/telemetry
+   → устройство создано в тенанте t2 и видно other@miot.local в GET /api/v1/devices (уязвимость: ACL пинит только %u, тенант задаёт топик)
+
+2) MQTT_AUTO_PROVISION=false (production): dev-006 публикует в tenants/t2/devices/dev-006/telemetry
+   → в БД t2/dev-006: 0 строк; лог backend:
+2026-12-19 21:18:58,109 WARNING  miot.mqtt: unknown device t2/dev-006: telemetry dropped (MQTT_AUTO_PROVISION=false)

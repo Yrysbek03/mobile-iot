@@ -1,0 +1,14 @@
+Lab 12, 13d — «6 ч offline + 20 команд» (эмулятор Pixel_8 ↔ стенд, TLS+пиннинг), 2026-12-14
+BENCH A#1 {"ms":4460,"passes":10,"requests":30,"kb_in":45,"queued":20,"pushed":20,"confirmed":20,"expired":0,"failed":0,"left":0,"pulled":"38/35/4","pages":10}
+BENCH A#2 {"ms":5181,"passes":11,"requests":31,"kb_in":58,"queued":20,"pushed":20,"confirmed":20,"expired":0,"failed":0,"left":0,"pulled":"41/55/5","pages":11}
+BENCH A#3 {"ms":5399,"passes":4,"requests":24,"kb_in":60,"queued":20,"pushed":20,"confirmed":20,"expired":0,"failed":0,"left":0,"pulled":"37/65/5","pages":4}
+BENCH A#4 {"ms":5134,"passes":13,"requests":33,"kb_in":82,"queued":20,"pushed":20,"confirmed":20,"expired":0,"failed":0,"left":0,"pulled":"43/98/5","pages":13}
+BENCH A#5 {"ms":4609,"passes":11,"requests":31,"kb_in":90,"queued":20,"pushed":20,"confirmed":20,"expired":0,"failed":0,"left":0,"pulled":"41/117/5","pages":11}
+BENCH A итог: медиана 5134 мс, min 4460, max 5399 (n=5)
+BENCH B#1 {"ms":2969,"passes":8,"requests":18,"kb_in":87,"queued":20,"pushed":10,"confirmed":10,"expired":10,"failed":0,"left":0,"pulled":"41/118/5","pages":8}
+BENCH B#2 {"ms":3319,"passes":9,"requests":19,"kb_in":94,"queued":20,"pushed":10,"confirmed":10,"expired":10,"failed":0,"left":0,"pulled":"43/129/5","pages":9}
+BENCH B#3 {"ms":3335,"passes":9,"requests":19,"kb_in":100,"queued":20,"pushed":10,"confirmed":10,"expired":10,"failed":0,"left":0,"pulled":"43/140/6","pages":9}
+BENCH B#4 {"ms":3027,"passes":8,"requests":18,"kb_in":104,"queued":20,"pushed":10,"confirmed":10,"expired":10,"failed":0,"left":0,"pulled":"42/148/6","pages":8}
+BENCH B#5 {"ms":3097,"passes":8,"requests":18,"kb_in":109,"queued":20,"pushed":10,"confirmed":10,"expired":10,"failed":0,"left":0,"pulled":"41/158/6","pages":8}
+BENCH B итог: медиана 3097 мс, min 2969, max 3335 (n=5)
+01:03 +2: All tests passed!

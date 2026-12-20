@@ -1,0 +1,13 @@
+00:00 +0: 5 полных циклов: QR → BLE (GATT-over-TCP, MTU 23) → claim → reported
+замер 1: полный цикл 1.67 с (MTU 23, 6 кадров, 102 Б, claim с 1 попытки); конфигурация 0.91 с
+    searching@1 → connecting@10 → sending@15 → joiningWifi@38 → joiningWifi@1543 → mqtt_ok@1628 → claim@1673
+замер 2: полный цикл 1.60 с (MTU 23, 6 кадров, 102 Б, claim с 1 попытки); конфигурация 0.89 с
+    searching@0 → connecting@1 → sending@2 → joiningWifi@5 → joiningWifi@1508 → mqtt_ok@1574 → claim@1605
+замер 3: полный цикл 1.59 с (MTU 23, 6 кадров, 102 Б, claim с 1 попытки); конфигурация 0.89 с
+    searching@0 → connecting@1 → sending@2 → joiningWifi@5 → joiningWifi@1508 → mqtt_ok@1568 → claim@1593
+замер 4: полный цикл 1.60 с (MTU 23, 6 кадров, 102 Б, claim с 1 попытки); конфигурация 0.89 с
+    searching@0 → connecting@0 → sending@2 → joiningWifi@5 → joiningWifi@1508 → mqtt_ok@1574 → claim@1600
+замер 5: полный цикл 1.60 с (MTU 23, 6 кадров, 102 Б, claim с 1 попытки); конфигурация 0.90 с
+    searching@0 → connecting@0 → sending@2 → joiningWifi@4 → joiningWifi@1507 → mqtt_ok@1574 → claim@1602
+ИТОГ (n=5): min 1.59 с, медиана 1.60 с, max 1.67 с; цель < 90 с
+00:14 +1: All tests passed!

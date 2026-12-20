@@ -1,0 +1,14 @@
+# Lab 11: TLS-терминация перед backend. Сертификат — от CA стенда (scripts/gen_lab11_certs.sh);
+# приложение проверяет цепочку по своему CA и SPKI-пин ключа сервера.
+{
+	auto_https off
+	admin off
+}
+
+https://:8443 {
+	tls /certs/server.crt /certs/server.key {
+		protocols tls1.2 tls1.3
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy backend:8000
+}

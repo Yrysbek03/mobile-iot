@@ -1,0 +1,54 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +2: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +3: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +4: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +5: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +6: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: ошибка ИСТОЧНИКА превращается в событие, обработка продолжается
+00:00 +7: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: дубликаты считаются и не проходят дальше
+00:00 +8: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: порог с гистерезисом выдаёт raise и clear
+00:00 +9: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +10: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +11: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +12: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +13: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +14: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +15: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +16: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +17: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +18: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +19: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +20: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +21: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +22: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +23: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +24: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +25: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +26: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+=== Pipeline metrics ===
+обработано (строк) : 5000
+принято            : 4925
+отброшено          : 28
+  - invalidJson         : 12
+  - nonFinite           : 8
+  - futureTimestamp     : 5
+  - outOfPhysicalRange  : 3
+дубликатов         : 47
+разрывов (gap)     : 2
+алертов            : 35 (из них аномалий: 31)
+ошибок источника   : 0
+
+00:00 +27: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +27: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: fixture курса (telemetry_stream.jsonl): 47/12/8/5/3 + разрыв 40 мин
+  Skip: нет файла fixture курса
+00:00 +27 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +28 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +29 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe ключ, вытесненный из окна, снова считается новым
+00:00 +30 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: movingWindow min/max/avg/count по последним N
+00:00 +31 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: movingWindow пустое окно -> count 0
+00:00 +32 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: gapDetector вставляет Gap при разрыве > 3x интервала
+00:00 +33 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: gapDetector ровно 3x — ещё не разрыв; out-of-order не создаёт gap
+00:00 +34 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: throttleLatest первое сразу, последнее — в конце окна, промежуточные отброшены
+00:00 +35 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: throttleLatest при 20 Гц за 10 с выходит ~4 Гц (<= 41 событие)
+00:00 +36 ~1: All tests passed!

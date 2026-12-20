@@ -1,0 +1,66 @@
+00:00 +0: loading test/analytics/series_math_test.dart
+00:00 +0: test/analytics/csv_export_test.dart: заголовки и строка: UTC + локальное время, точка как десятичный разделитель
+00:00 +1: test/analytics/csv_export_test.dart: в числах нет запятых и экспоненты — число полей в каждой строке одинаково
+00:00 +2: test/analytics/csv_export_test.dart: поля с запятой и кавычкой экранируются по RFC 4180
+00:00 +3: test/analytics/csv_export_test.dart: BOM для Excel и отрицательное смещение часового пояса
+00:00 +4: test/analytics/csv_export_test.dart: имя файла: устройство, метрика, период (UTC), бакет
+00:00 +5: test/analytics/history_repository_test.dart: разбор ответа сервера компактные точки [ts_ms,min,max,avg,n] и статистика
+00:00 +6: test/analytics/series_math_test.dart: выбор бакета по диапазону (bucket=auto), 8 кейсов 0:30:00.000000 -> raw
+00:00 +7: test/analytics/series_math_test.dart: выбор бакета по диапазону (bucket=auto), 8 кейсов 0:30:00.000000 -> raw
+00:00 +8: test/analytics/series_math_test.dart: выбор бакета по диапазону (bucket=auto), 8 кейсов 0:30:00.000000 -> raw
+00:00 +9: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +10: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +11: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +12: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +13: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +14: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +15: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +16: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +17: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +18: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +19: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +20: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +21: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +22: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +23: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +24: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +25: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +26: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +27: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +28: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +29: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +30: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +31: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +32: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +33: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +34: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +35: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +36: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +37: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +38: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +39: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +40: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +41: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +42: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +43: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +44: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +45: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +46: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +47: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +48: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:00 +49: test/analytics/analytics_screen_test.dart: график: полоса min–max, линия без сглаживания, разрыв = два сегмента
+00:01 +50: test/analytics/history_repository_test.dart: drift (SQLite) как хранилище кеша write/read, перезапись по ключу, удаление по устройству
+00:01 +51: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +52: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +53: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +54: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +55: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +56: test/analytics/analytics_screen_test.dart: статистика: min/max/avg/p95, число измерений и доля пропусков
+00:01 +57: test/analytics/analytics_screen_test.dart: пороги из настроек устройства рисуются линиями, выход за порог помечен
+00:01 +58: test/analytics/analytics_screen_test.dart: переключатель «показать аномалии» убирает маркеры
+00:01 +59: test/analytics/analytics_screen_test.dart: индикатор источника: сервер / кеш с возрастом / нет связи
+00:01 +60: test/analytics/analytics_screen_test.dart: селектор периода: 6 вариантов + свой; смена периода — новый запрос
+00:01 +61: test/analytics/analytics_screen_test.dart: экспорт CSV: файл с заголовком и строкой на каждую точку
+00:01 +62: test/analytics/analytics_screen_test.dart: нет данных за период — пустое состояние, а не пустой график
+00:01 +63: test/analytics/analytics_screen_test.dart: ошибка сети без кеша — понятное сообщение и «Повторить»
+00:01 +64: All tests passed!

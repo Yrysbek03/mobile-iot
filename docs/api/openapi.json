@@ -1,0 +1,3623 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Mobile IoT Backend",
+        "description": "\u0423\u0447\u0435\u0431\u043d\u044b\u0439 backend \u043a\u0443\u0440\u0441\u0430 \u00ab\u041c\u043e\u0431\u0438\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f IoT \u0441\u0438\u0441\u0442\u0435\u043c\u00bb: MQTT-ingest \u0432 TimescaleDB, JWT-\u0430\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f, \u043a\u043e\u043c\u0430\u043d\u0434\u044b \u0438 digital twin.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/healthz": {
+            "get": {
+                "tags": [
+                    "health"
+                ],
+                "summary": "Liveness probe",
+                "operationId": "healthz_healthz_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Healthz Healthz Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/readyz": {
+            "get": {
+                "tags": [
+                    "health"
+                ],
+                "summary": "Readiness probe",
+                "operationId": "readyz_readyz_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Readyz Readyz Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/register": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f: \u043d\u043e\u0432\u044b\u0439 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442 \u0441\u0432\u043e\u0435\u0433\u043e \u0430\u0440\u0435\u043d\u0434\u0430\u0442\u043e\u0440\u0430",
+                "operationId": "register_api_v1_auth_register_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "registration_disabled"
+                    },
+                    "409": {
+                        "description": "email_taken"
+                    },
+                    "429": {
+                        "description": "rate_limited"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u0412\u0445\u043e\u0434 \u043f\u043e email \u0438 \u043f\u0430\u0440\u043e\u043b\u044e",
+                "operationId": "login_api_v1_auth_login_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenPair"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "rate_limited"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/refresh": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u044b \u0442\u043e\u043a\u0435\u043d\u043e\u0432",
+                "description": "\u0420\u043e\u0442\u0430\u0446\u0438\u044f: \u043a\u0430\u0436\u0434\u044b\u0439 refresh \u043e\u0434\u043d\u043e\u0440\u0430\u0437\u043e\u0432\u044b\u0439. \u041f\u043e\u0432\u0442\u043e\u0440\u043d\u043e\u0435 \u043f\u0440\u0435\u0434\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u0435 \u0443\u0436\u0435\n\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u043d\u043e\u0433\u043e refresh = \u0443\u0442\u0435\u0447\u043a\u0430 -> \u043e\u0442\u0437\u044b\u0432\u0430\u0435\u043c \u0432\u0441\u044e \u0441\u0435\u043c\u044c\u044e (\u0441\u0435\u0441\u0441\u0438\u044e).",
+                "operationId": "refresh_api_v1_auth_refresh_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenPair"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u0412\u044b\u0445\u043e\u0434: \u043e\u0442\u0437\u044b\u0432 refresh-\u0442\u043e\u043a\u0435\u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0435\u0441\u0441\u0438\u0438",
+                "description": "Lab 11 (\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u043f\u0440\u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0435 logout): \u044d\u043d\u0434\u043f\u043e\u0438\u043d\u0442\u0430 \u043d\u0435 \u0431\u044b\u043b\u043e \u2014 \u043a\u043b\u0438\u0435\u043d\u0442 \u043f\u043e\u043b\u0443\u0447\u0430\u043b\n404, \u0430 refresh-\u0442\u043e\u043a\u0435\u043d \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u0441\u044f \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u043c 30 \u0434\u043d\u0435\u0439. Access-\u0442\u043e\u043a\u0435\u043d \u0436\u0438\u0432\u0451\u0442\n\u0435\u0449\u0451 \u0434\u043e 15 \u043c\u0438\u043d\u0443\u0442 \u2014 \u044d\u0442\u043e \u043f\u0440\u0438\u043d\u044f\u0442\u044b\u0439 \u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u044b\u0439 \u0440\u0438\u0441\u043a (\u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0439 TTL).",
+                "operationId": "logout_api_v1_auth_logout_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout-all": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u0412\u044b\u0439\u0442\u0438 \u043d\u0430 \u0432\u0441\u0435\u0445 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430\u0445",
+                "operationId": "logout_all_api_v1_auth_logout_all_post",
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/me": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "\u0422\u0435\u043a\u0443\u0449\u0438\u0439 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c",
+                "operationId": "me_api_v1_auth_me_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserOut"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/devices/{device_id}/telemetry/series": {
+            "get": {
+                "tags": [
+                    "analytics"
+                ],
+                "summary": "\u0420\u044f\u0434 \u0434\u043b\u044f \u0433\u0440\u0430\u0444\u0438\u043a\u0430: min/max/avg \u043f\u043e \u0431\u0430\u043a\u0435\u0442\u0430\u043c, \u043d\u0435 \u0431\u043e\u043b\u0435\u0435 1000 \u0442\u043e\u0447\u0435\u043a",
+                "operationId": "get_series_api_v1_devices__device_id__telemetry_series_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "title": "Metric"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time",
+                            "title": "From"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date-time"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "To"
+                        }
+                    },
+                    {
+                        "name": "bucket",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "auto",
+                                "raw",
+                                "1m",
+                                "15m",
+                                "1h",
+                                "1d"
+                            ],
+                            "type": "string",
+                            "default": "auto",
+                            "title": "Bucket"
+                        }
+                    },
+                    {
+                        "name": "max_points",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 1000,
+                            "minimum": 10,
+                            "default": 800,
+                            "title": "Max Points"
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "cagg",
+                                "live"
+                            ],
+                            "type": "string",
+                            "description": "cagg \u2014 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0430\u0433\u0440\u0435\u0433\u0430\u0442\u044b; live \u2014 GROUP BY \u043f\u043e \u0441\u044b\u0440\u044b\u043c (\u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f)",
+                            "default": "cagg",
+                            "title": "Mode"
+                        },
+                        "description": "cagg \u2014 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0430\u0433\u0440\u0435\u0433\u0430\u0442\u044b; live \u2014 GROUP BY \u043f\u043e \u0441\u044b\u0440\u044b\u043c (\u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f)"
+                    },
+                    {
+                        "name": "explain",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "description": "\u0432\u0435\u0440\u043d\u0443\u0442\u044c EXPLAIN ANALYZE (\u0442\u043e\u043b\u044c\u043a\u043e admin)",
+                            "default": false,
+                            "title": "Explain"
+                        },
+                        "description": "\u0432\u0435\u0440\u043d\u0443\u0442\u044c EXPLAIN ANALYZE (\u0442\u043e\u043b\u044c\u043a\u043e admin)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeriesOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/claim": {
+            "post": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "\u041f\u0440\u0438\u0432\u044f\u0437\u0430\u0442\u044c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u043f\u043e QR (claim)",
+                "operationId": "claim_device_api_v1_devices_claim_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ClaimRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClaimedDevice"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "invalid_claim"
+                    },
+                    "409": {
+                        "description": "already_claimed | device_offline"
+                    },
+                    "410": {
+                        "description": "claim_expired"
+                    },
+                    "429": {
+                        "description": "rate_limited"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/devices/{device_id}/claim": {
+            "delete": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0438\u0437 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 (unclaim)",
+                "operationId": "unclaim_device_api_v1_devices__device_id__claim_delete",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnclaimOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/config": {
+            "get": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "Digital twin: desired, reported \u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u0438",
+                "operationId": "get_config_api_v1_devices__device_id__config_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConfigState"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044e (\u0438\u043c\u044f/\u043f\u043e\u043c\u0435\u0449\u0435\u043d\u0438\u0435 \u2014 \u0441\u0440\u0430\u0437\u0443, \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u043e\u0435 \u2014 \u0447\u0435\u0440\u0435\u0437 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e)",
+                "operationId": "patch_config_api_v1_devices__device_id__config_patch",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConfigPatch"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConfigState"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "\u0421\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c \u0441 Lab 6: \u0442\u043e \u0436\u0435, \u0447\u0442\u043e PATCH",
+                "operationId": "put_config_api_v1_devices__device_id__config_put",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConfigRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConfigState"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/audit": {
+            "get": {
+                "tags": [
+                    "provisioning"
+                ],
+                "summary": "\u0410\u0443\u0434\u0438\u0442 claim/unclaim \u043f\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0443",
+                "operationId": "device_audit_api_v1_devices__device_id__audit_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 200,
+                            "minimum": 1,
+                            "default": 50,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AuditEntry"
+                                    },
+                                    "title": "Response Device Audit Api V1 Devices  Device Id  Audit Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/factory/devices": {
+            "post": {
+                "tags": [
+                    "factory (\u0441\u0442\u0435\u043d\u0434)"
+                ],
+                "summary": "\u0412\u044b\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e: \u0441\u0435\u043a\u0440\u0435\u0442 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043e\u0434\u0438\u043d \u0440\u0430\u0437",
+                "operationId": "manufacture_api_v1_factory_devices_post",
+                "parameters": [
+                    {
+                        "name": "x-factory-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Factory-Token"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManufactureRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ManufactureOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/factory/devices/{device_id}/reset": {
+            "post": {
+                "tags": [
+                    "factory (\u0441\u0442\u0435\u043d\u0434)"
+                ],
+                "summary": "Factory reset (\u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u043a\u043d\u043e\u043f\u043a\u0435): \u0440\u0435\u0432\u043e\u043a\u0430\u0446\u0438\u044f + \u043d\u043e\u0432\u044b\u0439 \u043a\u043e\u0434",
+                "operationId": "factory_reset_api_v1_factory_devices__device_id__reset_post",
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Device Id"
+                        }
+                    },
+                    {
+                        "name": "ttl_minutes",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 525600,
+                            "minimum": 0,
+                            "default": 1440,
+                            "title": "Ttl Minutes"
+                        }
+                    },
+                    {
+                        "name": "x-factory-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Factory-Token"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ManufactureOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/push/register": {
+            "post": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f FCM-\u0442\u043e\u043a\u0435\u043d\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438",
+                "operationId": "register_token_api_v1_push_register_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushRegister"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/push/register/{install_id}": {
+            "delete": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "Logout: \u0442\u043e\u043a\u0435\u043d \u044d\u0442\u043e\u0439 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438 \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0435 \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442 push",
+                "operationId": "unregister_token_api_v1_push_register__install_id__delete",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "install_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Install Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Successful Response"
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/alerts": {
+            "get": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0441\u043e\u0431\u044b\u0442\u0438\u0439 \u0430\u0440\u0435\u043d\u0434\u0430\u0442\u043e\u0440\u0430",
+                "operationId": "list_alerts_api_v1_alerts_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "level",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "info",
+                                        "warning",
+                                        "critical"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Level"
+                        }
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "active",
+                                        "resolved"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "State"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 200,
+                            "minimum": 1,
+                            "default": 100,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AlertOut"
+                                    },
+                                    "title": "Response List Alerts Api V1 Alerts Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/alerts/{alert_id}/ack": {
+            "post": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u0441\u043e\u0431\u044b\u0442\u0438\u0435",
+                "operationId": "ack_alert_api_v1_alerts__alert_id__ack_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "alert_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "title": "Alert Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AlertOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/notifications/prefs": {
+            "get": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "Get Prefs",
+                "operationId": "get_prefs_api_v1_notifications_prefs_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotificationPrefs"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "Put Prefs",
+                "operationId": "put_prefs_api_v1_notifications_prefs_put",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NotificationPrefs"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotificationPrefs"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/security/events": {
+            "post": {
+                "tags": [
+                    "alerts"
+                ],
+                "summary": "\u0421\u043e\u0431\u044b\u0442\u0438\u0435 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u043e\u0442 \u043a\u043b\u0438\u0435\u043d\u0442\u0430 (pin_mismatch \u0438 \u0434\u0440.)",
+                "operationId": "security_event_api_v1_security_events_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SecurityEvent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Security Event Api V1 Security Events Post"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/sync": {
+            "get": {
+                "tags": [
+                    "sync"
+                ],
+                "summary": "\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u043b\u0435 \u043a\u0443\u0440\u0441\u043e\u0440\u0430 (offline-sync)",
+                "operationId": "sync_api_v1_sync_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "maxLength": 1024
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Cursor"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 500,
+                            "minimum": 1,
+                            "default": 200,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SyncOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices": {
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u0421\u043f\u0438\u0441\u043e\u043a \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432 \u0430\u0440\u0435\u043d\u0434\u0430\u0442\u043e\u0440\u0430",
+                "operationId": "list_devices_api_v1_devices_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "online",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "\u0424\u0438\u043b\u044c\u0442\u0440 \u043f\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438",
+                            "title": "Online"
+                        },
+                        "description": "\u0424\u0438\u043b\u044c\u0442\u0440 \u043f\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 500,
+                            "minimum": 1,
+                            "default": 100,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Offset"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceList"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}": {
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u041a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430",
+                "operationId": "get_device_detail_api_v1_devices__device_id__get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/state": {
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 (\u043a\u044d\u0448 Redis)",
+                "operationId": "get_device_state_api_v1_devices__device_id__state_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "title": "Response Get Device State Api V1 Devices  Device Id  State Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/telemetry": {
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0442\u0435\u043b\u0435\u043c\u0435\u0442\u0440\u0438\u0438",
+                "operationId": "get_telemetry_api_v1_devices__device_id__telemetry_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "\u0418\u043c\u044f \u043c\u0435\u0442\u0440\u0438\u043a\u0438",
+                            "title": "Metric"
+                        },
+                        "description": "\u0418\u043c\u044f \u043c\u0435\u0442\u0440\u0438\u043a\u0438"
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date-time"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "From"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "format": "date-time"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "To"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 10000,
+                            "minimum": 1,
+                            "default": 1000,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TelemetryList"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/commands": {
+            "post": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0443",
+                "operationId": "send_command_api_v1_devices__device_id__commands_post",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CommandRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CommandOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u043a\u043e\u043c\u0430\u043d\u0434 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430",
+                "operationId": "list_commands_api_v1_devices__device_id__commands_get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 200,
+                            "minimum": 1,
+                            "default": 50,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CommandOut"
+                                    },
+                                    "title": "Response List Commands Api V1 Devices  Device Id  Commands Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/devices/{device_id}/commands/{command_id}": {
+            "get": {
+                "tags": [
+                    "devices"
+                ],
+                "summary": "\u0421\u0442\u0430\u0442\u0443\u0441 \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0439 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+                "operationId": "get_command_api_v1_devices__device_id__commands__command_id__get",
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "command_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "title": "Command Id"
+                        }
+                    },
+                    {
+                        "name": "device_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key",
+                            "title": "Device Id"
+                        },
+                        "description": "UUID \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0438\u043b\u0438 \u0435\u0433\u043e device_key"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CommandOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AlertOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Type"
+                    },
+                    "level": {
+                        "type": "string",
+                        "title": "Level"
+                    },
+                    "channel": {
+                        "type": "string",
+                        "title": "Channel"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "body": {
+                        "type": "string",
+                        "title": "Body"
+                    },
+                    "metric": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Metric"
+                    },
+                    "value": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Value"
+                    },
+                    "dedup_key": {
+                        "type": "string",
+                        "title": "Dedup Key"
+                    },
+                    "notification_id": {
+                        "type": "integer",
+                        "title": "Notification Id"
+                    },
+                    "state": {
+                        "type": "string",
+                        "title": "State"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "title": "Count"
+                    },
+                    "escalations": {
+                        "type": "integer",
+                        "title": "Escalations"
+                    },
+                    "first_ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "First Ts"
+                    },
+                    "last_ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Last Ts"
+                    },
+                    "resolved_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolved At"
+                    },
+                    "acked_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Acked At"
+                    },
+                    "device_key": {
+                        "type": "string",
+                        "title": "Device Key",
+                        "default": ""
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "type",
+                    "level",
+                    "channel",
+                    "title",
+                    "body",
+                    "metric",
+                    "value",
+                    "dedup_key",
+                    "notification_id",
+                    "state",
+                    "count",
+                    "escalations",
+                    "first_ts",
+                    "last_ts",
+                    "resolved_at",
+                    "acked_at"
+                ],
+                "title": "AlertOut"
+            },
+            "AuditEntry": {
+                "properties": {
+                    "ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Ts"
+                    },
+                    "action": {
+                        "type": "string",
+                        "title": "Action"
+                    },
+                    "ok": {
+                        "type": "boolean",
+                        "title": "Ok"
+                    },
+                    "device_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Device Id"
+                    },
+                    "user_id": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "User Id"
+                    },
+                    "ip": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Ip"
+                    },
+                    "detail": {
+                        "type": "object",
+                        "title": "Detail",
+                        "default": {}
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "ts",
+                    "action",
+                    "ok",
+                    "device_id",
+                    "user_id",
+                    "ip"
+                ],
+                "title": "AuditEntry"
+            },
+            "ClaimRequest": {
+                "properties": {
+                    "device_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Device Id"
+                    },
+                    "claim_secret": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 8,
+                        "title": "Claim Secret"
+                    },
+                    "pop": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 16,
+                        "pattern": "^[0-9a-f]+$",
+                        "title": "Pop"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 40,
+                                "minLength": 2
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "room": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 40
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Room"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "device_id",
+                    "claim_secret",
+                    "pop"
+                ],
+                "title": "ClaimRequest"
+            },
+            "ClaimedDevice": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "device_key": {
+                        "type": "string",
+                        "title": "Device Key"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "profile": {
+                        "type": "string",
+                        "title": "Profile"
+                    },
+                    "online": {
+                        "type": "boolean",
+                        "title": "Online"
+                    },
+                    "relay": {
+                        "type": "boolean",
+                        "title": "Relay"
+                    },
+                    "last_seen": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Seen"
+                    },
+                    "config_desired": {
+                        "type": "object",
+                        "title": "Config Desired",
+                        "default": {}
+                    },
+                    "config_reported": {
+                        "type": "object",
+                        "title": "Config Reported",
+                        "default": {}
+                    },
+                    "model": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Model"
+                    },
+                    "room": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Room"
+                    },
+                    "claimed_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Claimed At"
+                    },
+                    "updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated At"
+                    },
+                    "name_updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "device_key",
+                    "name",
+                    "profile",
+                    "online",
+                    "relay",
+                    "last_seen"
+                ],
+                "title": "ClaimedDevice"
+            },
+            "CommandOut": {
+                "properties": {
+                    "command_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Command Id"
+                    },
+                    "device_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Device Id"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Type"
+                    },
+                    "params": {
+                        "type": "object",
+                        "title": "Params",
+                        "default": {}
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "result": {
+                        "anyOf": [
+                            {
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Result"
+                    },
+                    "ttl_sec": {
+                        "type": "integer",
+                        "title": "Ttl Sec"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "acked_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Acked At"
+                    },
+                    "queued_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Queued At"
+                    },
+                    "expires_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Expires At"
+                    },
+                    "updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "command_id",
+                    "device_id",
+                    "type",
+                    "status",
+                    "ttl_sec",
+                    "created_at"
+                ],
+                "title": "CommandOut"
+            },
+            "CommandRequest": {
+                "properties": {
+                    "command_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Command Id"
+                    },
+                    "type": {
+                        "type": "string",
+                        "pattern": "^(relay|reboot|identify)$",
+                        "title": "Type"
+                    },
+                    "params": {
+                        "type": "object",
+                        "title": "Params",
+                        "default": {}
+                    },
+                    "ttl_sec": {
+                        "type": "integer",
+                        "maximum": 3600.0,
+                        "minimum": 1.0,
+                        "title": "Ttl Sec",
+                        "default": 60
+                    },
+                    "client_ts": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Client Ts"
+                    },
+                    "created_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Created At"
+                    },
+                    "expires_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Expires At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "type"
+                ],
+                "title": "CommandRequest"
+            },
+            "ConfigPatch": {
+                "properties": {
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 40,
+                                "minLength": 2
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "room": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 40
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Room"
+                    },
+                    "telemetry_interval": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 3600.0,
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Telemetry Interval"
+                    },
+                    "threshold_low": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Threshold Low"
+                    },
+                    "threshold_high": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Threshold High"
+                    },
+                    "clear": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Clear",
+                        "default": []
+                    },
+                    "base_version": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Base Version"
+                    },
+                    "base": {
+                        "anyOf": [
+                            {
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Base"
+                    },
+                    "name_changed_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name Changed At"
+                    }
+                },
+                "type": "object",
+                "title": "ConfigPatch",
+                "description": "PATCH \u043a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438. name \u2014 \u0430\u0442\u0440\u0438\u0431\u0443\u0442 \u0432 \u043e\u0431\u043b\u0430\u043a\u0435; \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u043e\u0435 \u0443\u0445\u043e\u0434\u0438\u0442 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0443\n\u043a\u0430\u043a desired \u0438 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u043f\u0440\u0438\u043c\u0435\u043d\u0451\u043d\u043d\u044b\u043c \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 reported."
+            },
+            "ConfigRequest": {
+                "properties": {
+                    "telemetry_interval": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 3600.0,
+                                "minimum": 1.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Telemetry Interval"
+                    },
+                    "threshold_high": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Threshold High"
+                    }
+                },
+                "type": "object",
+                "title": "ConfigRequest",
+                "description": "desired-\u0447\u0430\u0441\u0442\u044c digital twin. version \u043c\u043e\u043d\u043e\u0442\u043e\u043d\u043d\u043e \u0440\u0430\u0441\u0442\u0451\u0442."
+            },
+            "ConfigState": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "room": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Room"
+                    },
+                    "online": {
+                        "type": "boolean",
+                        "title": "Online"
+                    },
+                    "desired": {
+                        "type": "object",
+                        "title": "Desired"
+                    },
+                    "reported": {
+                        "type": "object",
+                        "title": "Reported"
+                    },
+                    "sync": {
+                        "type": "string",
+                        "title": "Sync"
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reason"
+                    },
+                    "desired_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Desired At"
+                    },
+                    "name_updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "room",
+                    "online",
+                    "desired",
+                    "reported",
+                    "sync"
+                ],
+                "title": "ConfigState"
+            },
+            "DeviceList": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/DeviceOut"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "title": "DeviceList"
+            },
+            "DeviceOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "device_key": {
+                        "type": "string",
+                        "title": "Device Key"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "profile": {
+                        "type": "string",
+                        "title": "Profile"
+                    },
+                    "online": {
+                        "type": "boolean",
+                        "title": "Online"
+                    },
+                    "relay": {
+                        "type": "boolean",
+                        "title": "Relay"
+                    },
+                    "last_seen": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Last Seen"
+                    },
+                    "config_desired": {
+                        "type": "object",
+                        "title": "Config Desired",
+                        "default": {}
+                    },
+                    "config_reported": {
+                        "type": "object",
+                        "title": "Config Reported",
+                        "default": {}
+                    },
+                    "model": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Model"
+                    },
+                    "room": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Room"
+                    },
+                    "claimed_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Claimed At"
+                    },
+                    "updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated At"
+                    },
+                    "name_updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "device_key",
+                    "name",
+                    "profile",
+                    "online",
+                    "relay",
+                    "last_seen"
+                ],
+                "title": "DeviceOut"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "LoginRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 8,
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginRequest"
+            },
+            "ManufactureOut": {
+                "properties": {
+                    "device_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Device Id"
+                    },
+                    "model": {
+                        "type": "string",
+                        "title": "Model"
+                    },
+                    "claim_secret": {
+                        "type": "string",
+                        "title": "Claim Secret"
+                    },
+                    "claim_expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Claim Expires At"
+                    },
+                    "qr_payload": {
+                        "type": "string",
+                        "title": "Qr Payload"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "device_id",
+                    "model",
+                    "claim_secret",
+                    "claim_expires_at",
+                    "qr_payload"
+                ],
+                "title": "ManufactureOut"
+            },
+            "ManufactureRequest": {
+                "properties": {
+                    "model": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_.-]{1,24}$",
+                        "title": "Model",
+                        "default": "ENV-1"
+                    },
+                    "ttl_minutes": {
+                        "type": "integer",
+                        "maximum": 525600.0,
+                        "minimum": 0.0,
+                        "title": "Ttl Minutes",
+                        "default": 43200
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 128
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    }
+                },
+                "type": "object",
+                "title": "ManufactureRequest"
+            },
+            "NotificationPrefs": {
+                "properties": {
+                    "disabled": {
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "info",
+                                "device_status",
+                                "threshold_warning"
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Disabled",
+                        "default": []
+                    },
+                    "quiet": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/QuietHours"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "title": "NotificationPrefs"
+            },
+            "PushRegister": {
+                "properties": {
+                    "install_id": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 8,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "title": "Install Id"
+                    },
+                    "token": {
+                        "type": "string",
+                        "maxLength": 512,
+                        "minLength": 10,
+                        "title": "Token"
+                    },
+                    "platform": {
+                        "type": "string",
+                        "enum": [
+                            "android",
+                            "ios"
+                        ],
+                        "title": "Platform"
+                    },
+                    "app_version": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 32
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "App Version"
+                    },
+                    "transport": {
+                        "type": "string",
+                        "const": "fcm",
+                        "title": "Transport",
+                        "default": "fcm"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "install_id",
+                    "token",
+                    "platform"
+                ],
+                "title": "PushRegister"
+            },
+            "QuietHours": {
+                "properties": {
+                    "start": {
+                        "type": "string",
+                        "title": "Start"
+                    },
+                    "end": {
+                        "type": "string",
+                        "title": "End"
+                    },
+                    "tz_offset_min": {
+                        "type": "integer",
+                        "maximum": 840.0,
+                        "minimum": -720.0,
+                        "title": "Tz Offset Min",
+                        "default": 0
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "start",
+                    "end"
+                ],
+                "title": "QuietHours"
+            },
+            "RefreshRequest": {
+                "properties": {
+                    "refresh_token": {
+                        "type": "string",
+                        "title": "Refresh Token"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "refresh_token"
+                ],
+                "title": "RefreshRequest"
+            },
+            "RegisterRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 8,
+                        "title": "Password"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "RegisterRequest"
+            },
+            "SecurityEvent": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "pin_mismatch",
+                            "root_detected",
+                            "tls_error"
+                        ],
+                        "title": "Type"
+                    },
+                    "host": {
+                        "type": "string",
+                        "maxLength": 255,
+                        "title": "Host"
+                    },
+                    "detail": {
+                        "type": "object",
+                        "title": "Detail",
+                        "default": {}
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "type",
+                    "host"
+                ],
+                "title": "SecurityEvent"
+            },
+            "SeriesOut": {
+                "properties": {
+                    "device_id": {
+                        "type": "string",
+                        "title": "Device Id"
+                    },
+                    "metric": {
+                        "type": "string",
+                        "title": "Metric"
+                    },
+                    "unit": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Unit"
+                    },
+                    "from": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "From"
+                    },
+                    "to": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "To"
+                    },
+                    "requested_bucket": {
+                        "type": "string",
+                        "title": "Requested Bucket"
+                    },
+                    "bucket": {
+                        "type": "string",
+                        "title": "Bucket"
+                    },
+                    "bucket_sec": {
+                        "type": "integer",
+                        "title": "Bucket Sec"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source"
+                    },
+                    "interval_sec": {
+                        "type": "number",
+                        "title": "Interval Sec"
+                    },
+                    "max_points": {
+                        "type": "integer",
+                        "title": "Max Points"
+                    },
+                    "rows_read": {
+                        "type": "integer",
+                        "title": "Rows Read"
+                    },
+                    "downsampled": {
+                        "type": "boolean",
+                        "title": "Downsampled"
+                    },
+                    "db_ms": {
+                        "type": "number",
+                        "title": "Db Ms"
+                    },
+                    "columns": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Columns"
+                    },
+                    "points": {
+                        "items": {
+                            "items": {
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        "type": "array",
+                        "title": "Points"
+                    },
+                    "stats": {
+                        "$ref": "#/components/schemas/SeriesStats"
+                    },
+                    "plan": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Plan"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "device_id",
+                    "metric",
+                    "unit",
+                    "from",
+                    "to",
+                    "requested_bucket",
+                    "bucket",
+                    "bucket_sec",
+                    "source",
+                    "interval_sec",
+                    "max_points",
+                    "rows_read",
+                    "downsampled",
+                    "db_ms",
+                    "columns",
+                    "points",
+                    "stats"
+                ],
+                "title": "SeriesOut"
+            },
+            "SeriesStats": {
+                "properties": {
+                    "min": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Min"
+                    },
+                    "max": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Max"
+                    },
+                    "avg": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Avg"
+                    },
+                    "p95": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "P95"
+                    },
+                    "p95_basis": {
+                        "type": "string",
+                        "title": "P95 Basis"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "title": "Count"
+                    },
+                    "expected": {
+                        "type": "integer",
+                        "title": "Expected"
+                    },
+                    "missing_ratio": {
+                        "type": "number",
+                        "title": "Missing Ratio"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "min",
+                    "max",
+                    "avg",
+                    "p95",
+                    "p95_basis",
+                    "count",
+                    "expected",
+                    "missing_ratio"
+                ],
+                "title": "SeriesStats"
+            },
+            "SyncAlert": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Type"
+                    },
+                    "level": {
+                        "type": "string",
+                        "title": "Level"
+                    },
+                    "channel": {
+                        "type": "string",
+                        "title": "Channel"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "body": {
+                        "type": "string",
+                        "title": "Body"
+                    },
+                    "metric": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Metric"
+                    },
+                    "value": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Value"
+                    },
+                    "dedup_key": {
+                        "type": "string",
+                        "title": "Dedup Key"
+                    },
+                    "notification_id": {
+                        "type": "integer",
+                        "title": "Notification Id"
+                    },
+                    "state": {
+                        "type": "string",
+                        "title": "State"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "title": "Count"
+                    },
+                    "escalations": {
+                        "type": "integer",
+                        "title": "Escalations"
+                    },
+                    "first_ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "First Ts"
+                    },
+                    "last_ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Last Ts"
+                    },
+                    "resolved_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolved At"
+                    },
+                    "acked_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Acked At"
+                    },
+                    "device_key": {
+                        "type": "string",
+                        "title": "Device Key",
+                        "default": ""
+                    },
+                    "updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "type",
+                    "level",
+                    "channel",
+                    "title",
+                    "body",
+                    "metric",
+                    "value",
+                    "dedup_key",
+                    "notification_id",
+                    "state",
+                    "count",
+                    "escalations",
+                    "first_ts",
+                    "last_ts",
+                    "resolved_at",
+                    "acked_at"
+                ],
+                "title": "SyncAlert"
+            },
+            "SyncCommand": {
+                "properties": {
+                    "command_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Command Id"
+                    },
+                    "device_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Device Id"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Type"
+                    },
+                    "params": {
+                        "type": "object",
+                        "title": "Params",
+                        "default": {}
+                    },
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "result": {
+                        "anyOf": [
+                            {
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Result"
+                    },
+                    "ttl_sec": {
+                        "type": "integer",
+                        "title": "Ttl Sec"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Created At"
+                    },
+                    "acked_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Acked At"
+                    },
+                    "queued_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Queued At"
+                    },
+                    "expires_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Expires At"
+                    },
+                    "updated_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Updated At"
+                    },
+                    "device_key": {
+                        "type": "string",
+                        "title": "Device Key",
+                        "default": ""
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "command_id",
+                    "device_id",
+                    "type",
+                    "status",
+                    "ttl_sec",
+                    "created_at"
+                ],
+                "title": "SyncCommand"
+            },
+            "SyncOut": {
+                "properties": {
+                    "devices": {
+                        "items": {
+                            "$ref": "#/components/schemas/DeviceOut"
+                        },
+                        "type": "array",
+                        "title": "Devices"
+                    },
+                    "commands": {
+                        "items": {
+                            "$ref": "#/components/schemas/SyncCommand"
+                        },
+                        "type": "array",
+                        "title": "Commands"
+                    },
+                    "alerts": {
+                        "items": {
+                            "$ref": "#/components/schemas/SyncAlert"
+                        },
+                        "type": "array",
+                        "title": "Alerts"
+                    },
+                    "cursor": {
+                        "type": "string",
+                        "title": "Cursor"
+                    },
+                    "has_more": {
+                        "type": "boolean",
+                        "title": "Has More"
+                    },
+                    "full": {
+                        "type": "boolean",
+                        "title": "Full"
+                    },
+                    "server_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Server Time"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "devices",
+                    "commands",
+                    "alerts",
+                    "cursor",
+                    "has_more",
+                    "full",
+                    "server_time"
+                ],
+                "title": "SyncOut"
+            },
+            "TelemetryList": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/TelemetryPoint"
+                        },
+                        "type": "array",
+                        "title": "Items"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "title": "Total"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "title": "TelemetryList"
+            },
+            "TelemetryPoint": {
+                "properties": {
+                    "metric": {
+                        "type": "string",
+                        "title": "Metric"
+                    },
+                    "value": {
+                        "type": "number",
+                        "title": "Value"
+                    },
+                    "unit": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Unit"
+                    },
+                    "ts": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Ts"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "metric",
+                    "value",
+                    "unit",
+                    "ts"
+                ],
+                "title": "TelemetryPoint"
+            },
+            "TokenPair": {
+                "properties": {
+                    "access_token": {
+                        "type": "string",
+                        "title": "Access Token"
+                    },
+                    "refresh_token": {
+                        "type": "string",
+                        "title": "Refresh Token"
+                    },
+                    "token_type": {
+                        "type": "string",
+                        "title": "Token Type",
+                        "default": "bearer"
+                    },
+                    "expires_in": {
+                        "type": "integer",
+                        "title": "Expires In"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "access_token",
+                    "refresh_token",
+                    "expires_in"
+                ],
+                "title": "TokenPair"
+            },
+            "UnclaimOut": {
+                "properties": {
+                    "device_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Device Id"
+                    },
+                    "transfer_qr": {
+                        "type": "string",
+                        "title": "Transfer Qr"
+                    },
+                    "transfer_expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Transfer Expires At"
+                    },
+                    "factory_reset_hint": {
+                        "type": "string",
+                        "title": "Factory Reset Hint"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "device_id",
+                    "transfer_qr",
+                    "transfer_expires_at",
+                    "factory_reset_hint"
+                ],
+                "title": "UnclaimOut"
+            },
+            "UserOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Id"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email"
+                    },
+                    "role": {
+                        "type": "string",
+                        "title": "Role"
+                    },
+                    "tenant_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "title": "Tenant Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "email",
+                    "role",
+                    "tenant_id"
+                ],
+                "title": "UserOut"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        },
+        "securitySchemes": {
+            "HTTPBearer": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    }
+}

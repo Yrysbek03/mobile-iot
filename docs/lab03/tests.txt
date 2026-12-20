@@ -1,0 +1,16 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 1. loading -> shimmer-заглушка
+00:01 +1: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 2. data -> карточки, 4 разных статуса
+00:02 +2: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 3. empty -> подсказка
+00:02 +3: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 4. error -> сообщение, request_id и «Повторить»
+00:02 +4: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +5: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +6: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +7: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +8: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +9: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +10: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация нижний порог >= верхнего — ошибка
+00:03 +11: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация viewer: поля и кнопка недоступны (UX, не безопасность)
+00:03 +12: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация валидаторы как чистые функции
+00:03 +13: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: навигация: тап по карточке открывает деталь, back возвращает
+00:04 +14: All tests passed!

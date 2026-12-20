@@ -1,0 +1,20 @@
+Весь domain (lib/**/domain, без сгенерированного): 748/925 строк = 80.9 %
+features/sync/domain: 102/111 строк = 91.9 %
+features/sync (все слои): 956/1176 строк = 81.3 %
+Всё приложение: 5130/8506 строк = 60.3 %
+
+По файлам features/sync:
+  features/sync/data/background_sync.dart                    0/39     0.0 %
+  features/sync/data/drift_device_store.dart               197/215   91.6 %
+  features/sync/data/drift_sync_local.dart                  70/85    82.4 %
+  features/sync/data/network_monitor.dart                   56/65    86.2 %
+  features/sync/data/outbox_store.dart                      84/106   79.2 %
+  features/sync/data/sync_api.dart                           1/34     2.9 %
+  features/sync/data/sync_engine.dart                      224/238   94.1 %
+  features/sync/data/telemetry_cache_store.dart             53/55    96.4 %
+  features/sync/domain/conflicts.dart                       31/34    91.2 %
+  features/sync/domain/outbox.dart                          42/48    87.5 %
+  features/sync/domain/sync_errors.dart                     29/29   100.0 %
+  features/sync/presentation/queue_screen.dart              39/39   100.0 %
+  features/sync/presentation/sync_providers.dart            13/52    25.0 %
+  features/sync/presentation/sync_widgets.dart             117/137   85.4 %

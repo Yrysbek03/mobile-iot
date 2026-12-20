@@ -1,0 +1,34 @@
+PASS  happy path: QR → BLE(AES-GCM, MTU 23) → claim 201  0.90 с, кадров 6, попыток claim 1
+PASS  устройство появилось в списке  name='Кухня, климат' room='Кухня'
+PASS  начальная конфигурация применена (reported v1)  0.88 с, reported={'version': 1, 'applied_at': '2026-12-19T21:38:25.558Z', 'telemetry_interval': 10}
+PASS  PATCH config → applying  desired v2
+PASS  config/reported подтвердил v2 → synced  время применения 0.88 с
+PASS  устройство отклонило interval=1 → rejected  reason=interval_out_of_range
+PASS  пороги low ≥ high → 422 до отправки устройству  {"code": "threshold_order", "message": "Нижний порог должен быть меньше верхнего."}
+PASS  повторный claim тем же аккаунтом → 200 (идемпотентно)  HTTP 200
+PASS  сценарий 3: чужой аккаунт → 409 already_claimed  HTTP 409
+PASS  устройство offline → queued («будет применено при подключении»)  online=False
+PASS  unclaim → 200 + код передачи (TTL 24 ч)  до 2026-12-20T21:38:28.458923Z
+PASS  после unclaim устройства нет в списке  
+PASS  старый секрет с наклейки после unclaim → 403  HTTP 403
+PASS  новый владелец привязал по коду передачи → 201  HTTP 201
+PASS  история прежнего владельца не видна новому  старых точек 0
+PASS  аудит-лог claim/unclaim  manufactured → claim_success → claim_failed → unclaim → claim_failed → claim_success
+PASS  сценарий 1: неверный пароль Wi-Fi  e:auth_failed, повтор с верным паролем → mqtt_ok
+PASS  сценарий 2: сеть 5 ГГц  e:ap_not_found
+PASS  сценарий 5: Wi-Fi есть, интернета нет  e:no_internet
+PASS  Wi-Fi пароль открытым текстом устройство не принимает  e:bad_auth
+PASS  фото QR без доступа к устройству (чужой pop) → 409 device_offline  HTTP 409
+PASS  …а настоящий владелец с верным pop → 201  HTTP 201
+PASS  сценарий 4: claim_secret истёк → 410 claim_expired  HTTP 410
+PASS  устройство не вышло на связь → 409 device_offline до таймаута клиента  9 попыток за 8.2 с (в приложении окно 90 с)
+PASS  сценарий 6: устройства нет в эфире — подключиться не к чему  таймаут скана 20 с и текст — в test/provisioning
+  замер 1: полный цикл 0.90 с; начальная конфигурация 0.89 с
+  замер 2: полный цикл 0.89 с; начальная конфигурация 0.87 с
+  замер 3: полный цикл 0.89 с; начальная конфигурация 0.87 с
+  замер 4: полный цикл 0.87 с; начальная конфигурация 0.87 с
+  замер 5: полный цикл 0.90 с; начальная конфигурация 0.89 с
+ИТОГ provisioning (n=5): min 0.87 с, медиана 0.89 с, max 0.90 с
+PASS  перебор секрета: не больше 10 неудач в час → 429  403 403 403 403 403 403 403 403 403 429 429 429
+
+26/26 сценариев прошли

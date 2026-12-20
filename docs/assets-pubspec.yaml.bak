@@ -1,0 +1,6 @@
+flutter:
+  uses-material-design: true
+
+  # Файлға өтетін жол дұрыс көрсетілуі тиіс
+  assets:
+    - assets/mock_devices.json

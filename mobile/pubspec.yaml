@@ -1,0 +1,67 @@
+name: mobile
+description: Mobile IoT dashboard (labs 1-7).
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # state / navigation
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+  # models
+  freezed_annotation: ">=3.0.0 <5.0.0"
+  json_annotation: ">=4.12.0 <6.0.0"
+  # network
+  dio: ^5.7.0
+  web_socket_channel: ^3.0.1
+  mqtt_client: ^10.5.1
+  rxdart: ^0.28.0
+  uuid: ^4.5.1
+  clock: ^1.1.2
+  # security / storage
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+  shared_preferences: ^2.3.3
+  # misc
+  package_info_plus: ^8.1.1
+  collection: ^1.18.0
+  fl_chart: ^1.3.1
+  drift: ^2.35.4
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  share_plus: ^12.0.2
+  flutter_blue_plus: ^2.3.15
+  permission_handler: ^13.0.2
+  mobile_scanner: ^7.5.0
+  cryptography: ^2.9.0
+  device_info_plus: ^12.4.0
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1
+  flutter_local_notifications: ^23.0.2
+  crypto: ^3.0.8
+  connectivity_plus: ^7.3.1
+  workmanager: ^0.10.10
+  sqlite3: ^3.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=5.0.0 <8.0.0"
+  build_runner: ">=2.4.15 <4.0.0"
+  freezed: ">=3.0.0 <5.0.0"
+  json_serializable: ">=6.9.0 <8.0.0"
+  mocktail: ^1.0.4
+  fake_async: ^1.3.1
+  drift_dev: ^2.35.3
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mock_devices.json

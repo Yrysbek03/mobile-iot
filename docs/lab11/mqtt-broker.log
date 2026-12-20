@@ -1,0 +1,50 @@
+1794695932: Client auto-C379FAB0-5819-E1F4-959C-4380EC95E877 [::1:53614] disconnected.
+1794695942: Client auto-1827D7ED-6689-7698-7EC1-C599378126E6 [::1:47262] disconnected.
+1794695952: Client auto-BA7C8848-EDBD-3909-DFC0-5A4F696807A4 [::1:42654] disconnected.
+1794695953: Client sec-check-b [192.168.65.1:50122] disconnected.
+1794695956: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+1794695956: Client 192.168.65.1 [192.168.65.1:59512] disconnected: Protocol error.
+1794695957: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+1794695957: Client 192.168.65.1 [192.168.65.1:25916] disconnected: Protocol error.
+1794695959: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+1794695959: Client 192.168.65.1 [192.168.65.1:51881] disconnected: Protocol error.
+1794695961: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+1794695961: Client 192.168.65.1 [192.168.65.1:46021] disconnected: Protocol error.
+1794695962: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+1794695962: Client 192.168.65.1 [192.168.65.1:61660] disconnected: Protocol error.
+1794695962: Client auto-63B73FFB-A973-9B93-C085-E24E83E55574 [::1:34988] disconnected.
+1794695963: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+1794695963: Client 192.168.65.1 [192.168.65.1:41358] disconnected: Protocol error.
+1794695964: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+1794695964: Client 192.168.65.1 [192.168.65.1:37197] disconnected: Protocol error.
+1794695965: Client scen-push-tap [192.168.65.1:53052] disconnected.
+1794695966: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+1794695966: Client 192.168.65.1 [192.168.65.1:32463] disconnected: Protocol error.
+1794695967: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+1794695967: Client 192.168.65.1 [192.168.65.1:33689] disconnected: Protocol error.
+1794695968: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+1794695968: Client 192.168.65.1 [192.168.65.1:61921] disconnected: Protocol error.
+1794695968: Client scen-push-tap [192.168.65.1:32268] disconnected.
+1794695969: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+1794695969: Client 192.168.65.1 [192.168.65.1:61622] disconnected: Protocol error.
+1794695971: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+1794695971: Client 192.168.65.1 [192.168.65.1:29770] disconnected: Protocol error.
+1794695971: New client connected from 192.168.65.1:23070 as dev-000 (p4, c1, k10, u'dev-000').
+1794695971: Client dev-000 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1794695971: dev-000 1 tenants/t1/devices/dev-000/commands/req
+1794695971: dev-000 1 tenants/t1/devices/dev-001/commands/req
+1794695971: dev-000 1 tenants/#
+1794695972: Client auto-7EDE24A4-2D27-03B3-D9C3-CE41ADE8EE44 [::1:47672] disconnected.
+1794695973: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+1794695973: Client 192.168.65.1 [192.168.65.1:26808] disconnected: Protocol error.
+1794695976: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+1794695976: Client 192.168.65.1 [192.168.65.1:57060] disconnected: Protocol error.
+1794695981: OpenSSL Error while trying to get the error[0]: error:0A000086:SSL routines::certificate verify failed
+1794695981: Client 192.168.65.1 [192.168.65.1:24998] disconnected: Protocol error.
+1794695982: Client auto-D85FC94B-8EC2-52DC-2841-4C43B084F741 [::1:43362] disconnected.
+1794695983: Client acl-check-backend [192.168.65.1:40976] disconnected.
+1794695983: New client connected from 192.168.65.1:50304 as dev-001 (p4, c1, k10, u'dev-001').
+1794695983: Client dev-001 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+1794695983: dev-001 1 tenants/t1/devices/dev-001/commands/req
+1794695985: Client dev-000 [192.168.65.1:23070] disconnected.
+1794695985: Client dev-001 [192.168.65.1:50304] disconnected.

@@ -1,0 +1,167 @@
+===== Lab 1: flutter analyze (как в CI)
+Analyzing mobile...                                             
+
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/auth/data/auth_remote_datasource.dart:78:18 • use_null_aware_elements
+   info • Unclosed instance of 'Sink'. Try invoking 'close' in the function in which the 'Sink' was created • lib/features/auth/data/mock_auth_repository.dart:11:9 • close_sinks
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:104:13 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:109:13 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • lib/features/devices/data/datasources/device_remote_datasource.dart:110:13 • use_null_aware_elements
+   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/features/devices/data/datasources/ws_realtime_source.dart:44:49 • unintended_html_in_doc_comment
+   info • Uncancelled instance of 'StreamSubscription'. Try invoking 'cancel' in the function in which the 'StreamSubscription' was created • lib/features/devices/data/datasources/ws_realtime_source.dart:105:31 • cancel_subscriptions
+   info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • lib/features/devices/data/dto/device_dto.dart:13:34 • unintended_html_in_doc_comment
+   info • 'cacheExtent' is deprecated and shouldn't be used. Use scrollCacheExtent instead. This feature was deprecated after v3.41.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/devices/presentation/screens/device_list_screen.dart:197:9 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:19:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:20:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:21:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:22:7 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if'. Try using '?' • test/unit/telemetry_parser_test.dart:23:7 • use_null_aware_elements
+
+14 issues found. (ran in 1.8s)
+
+===== Lab 1: DeviceCard (4 статуса, «—», textScaler 2.0)
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_card_test.dart
+00:00 +0: статус online: цвет + иконка + текст
+00:00 +1: статус stale: цвет + иконка + текст
+00:00 +2: статус offline: цвет + иконка + текст
+00:00 +3: статус unknown: цвет + иконка + текст
+00:00 +4: нет данных -> «—», а не 0
+00:00 +5: возраст данных отображается
+00:00 +6: textScaler 2.0 — без overflow в ячейке сетки
+00:00 +7: breakpoints колонок: 2/3/4/6
+00:00 +8: All tests passed!
+
+===== Lab 2: парсер, потоки, правила, конвейер
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +2: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +3: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +4: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +5: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: битая строка -> ErrorEvent, поток НЕ закрывается
+00:00 +6: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: ошибка ИСТОЧНИКА превращается в событие, обработка продолжается
+00:00 +7: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: дубликаты считаются и не проходят дальше
+00:00 +8: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: порог с гистерезисом выдаёт raise и clear
+00:00 +9: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +10: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +11: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +12: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +13: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +14: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +15: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +16: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +17: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +18: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +19: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +20: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +21: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +22: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +23: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +24: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +25: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+00:00 +26: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: synthetic fixture: числа совпадают с эталоном генератора
+=== Pipeline metrics ===
+обработано (строк) : 5000
+принято            : 4925
+отброшено          : 28
+  - invalidJson         : 12
+  - nonFinite           : 8
+  - futureTimestamp     : 5
+  - outOfPhysicalRange  : 3
+дубликатов         : 47
+разрывов (gap)     : 2
+алертов            : 35 (из них аномалий: 31)
+ошибок источника   : 0
+
+00:00 +27: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +27: /Users/whyim/Desktop/MOBILE/mobile/test/unit/pipeline_test.dart: fixture курса (telemetry_stream.jsonl): 47/12/8/5/3 + разрыв 40 мин
+  Skip: нет файла fixture курса
+00:00 +27 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +28 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe окно ограничено: память не растёт (size <= capacity)
+00:00 +29 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: dedupe ключ, вытесненный из окна, снова считается новым
+00:00 +30 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: movingWindow min/max/avg/count по последним N
+00:00 +31 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: movingWindow пустое окно -> count 0
+00:00 +32 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: gapDetector вставляет Gap при разрыве > 3x интервала
+00:00 +33 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: gapDetector ровно 3x — ещё не разрыв; out-of-order не создаёт gap
+00:00 +34 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: throttleLatest первое сразу, последнее — в конце окна, промежуточные отброшены
+00:00 +35 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/unit/streams_test.dart: throttleLatest при 20 Гц за 10 с выходит ~4 Гц (<= 41 событие)
+00:00 +36 ~1: All tests passed!
+
+===== Lab 3: domain без Flutter
+✔ domain-слой чистый (нет package:flutter)
+
+===== Lab 3: 5 состояний, навигация, форма, golden
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 1. loading -> shimmer-заглушка
+00:01 +1: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 2. data -> карточки, 4 разных статуса
+00:02 +2: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 3. empty -> подсказка
+00:02 +3: /Users/whyim/Desktop/MOBILE/mobile/test/widget/device_list_states_test.dart: 4. error -> сообщение, request_id и «Повторить»
+00:02 +4: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +5: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +6: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:02 +7: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +8: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +9: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация пустое имя и интервал 0 — ошибки, сохранения нет
+00:03 +10: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация нижний порог >= верхнего — ошибка
+00:03 +11: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация viewer: поля и кнопка недоступны (UX, не безопасность)
+00:03 +12: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: форма настроек: валидация валидаторы как чистые функции
+00:03 +13: /Users/whyim/Desktop/MOBILE/mobile/test/widget/settings_and_navigation_test.dart: навигация: тап по карточке открывает деталь, back возвращает
+00:04 +14: All tests passed!
+
+===== Lab 4: ошибки, ретраи, circuit breaker, ETag
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +1: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +2: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +3: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +4: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 403 -> Forbidden
+00:00 +5: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 404 -> NotFound + request_id из заголовка
+00:00 +6: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 422 -> Validation с ошибками полей FastAPI
+00:00 +7: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 503 -> Server; 429 -> Server(rateLimited) + Retry-After
+00:00 +8: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок нет сети / таймаут -> Network
+00:00 +9: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: DTO и маппинг неизвестный status -> unknown (forward compatibility), id-число -> строка
+00:00 +10: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: DTO и маппинг TelemetryPageDto: items + next_cursor; битые точки отбрасываются
+00:00 +11: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor GET: 503, 503, 200 -> успех за 3 вызова, задержки с jitter <= потолка
+00:00 +12: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor POST без Idempotency-Key НЕ ретраится
+00:00 +13: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor 4xx не ретраится
+00:00 +14: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor fake_async: реальные таймеры backoff, 3 ретрая укладываются в окно
+00:00 +15: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: CircuitBreaker 5 ошибок подряд -> open: запросы не уходят; через 30 с half-open
+00:00 +16: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ETag: 304 -> данные из кеша, трафик экономится
+00:00 +17: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: логи не содержат Authorization и паролей
+00:00 +18: All tests passed!
+
+===== Lab 5: AuthInterceptor, TokenStore, guard
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/auth/auth_test.dart
+00:00 +0: AuthInterceptor одиночный 401 -> refresh -> повтор с новым токеном
+00:00 +1: AuthInterceptor 5 параллельных 401 -> РОВНО ОДИН refresh (мьютекс), все успешны
+00:00 +2: AuthInterceptor refresh не удался -> onSessionExpired, ошибка 401 наружу, без цикла
+00:00 +3: TokenStore access только в памяти, refresh — в secure storage; clear чистит всё
+00:00 +4: TokenStore ротация: новый refresh заменяет старый
+00:00 +5: reuse detection: сервер отверг refresh (401) -> локальная сессия очищена
+00:00 +6: guard (authRedirect) неавторизован -> /login с сохранением цели
+00:00 +7: guard (authRedirect) неизвестно -> splash; авторизован на /login -> from или /devices
+00:00 +8: guard (authRedirect) deep link myiot://device/d1 -> /devices/d1
+00:00 +9: All tests passed!
+
+===== Lab 6: MQTT
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/realtime/mqtt_source_test.dart
+00:00 +0: подключение: уникальный clientId, подписки с правильными QoS
+00:00 +1: телеметрия: device_id из топика, multi-metric payload, битый payload не рвёт поток
+00:00 +2: retained status / LWT "offline" -> StatusEvent offline
+00:00 +3: формат симулятора курса: {"online":true,"relay":false} и unit "C"/"lux"
+00:00 +4: команда: публикация с command_id (QoS1) -> sent -> acked по ответу
+00:00 +5: нет ответа 15 с -> timeout (а не «выполнено»)
+00:00 +6: обрыв -> backoff -> реконнект; неверный пароль -> без бесконечных попыток
+00:00 +7: All tests passed!
+
+===== Lab 7: WebSocket, catch-up, backoff
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/realtime/ws_source_test.dart
+00:00 +0: автомат: connecting -> catchingUp -> connected; auth первым, потом subscribe
+00:00 +1: ping -> pong; подписка по видимости: diff и лимит 50
+00:00 +2: catch-up после разрыва: нет дыр и нет дублей на стыке
+00:00 +3: heartbeat watchdog: 45 с тишины -> переподключение с backoff
+00:00 +4: после 3 неудач -> polling раз в 30 с (graceful degradation)
+00:00 +5: Backoff: экспонента с full jitter, верхняя граница соблюдается
+00:00 +6: All tests passed!
+
+00:08 +97 ~1: /Users/whyim/Desktop/MOBILE/mobile/test/golden/device_card_golden_test.dart: DeviceCard golden — dark
+00:09 +98 ~1: All tests passed!

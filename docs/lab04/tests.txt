@@ -1,0 +1,20 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart
+00:00 +0: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +1: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +2: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +3: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 401 -> Unauthorized
+00:00 +4: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 403 -> Forbidden
+00:00 +5: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 404 -> NotFound + request_id из заголовка
+00:00 +6: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 422 -> Validation с ошибками полей FastAPI
+00:00 +7: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок 503 -> Server; 429 -> Server(rateLimited) + Retry-After
+00:00 +8: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ApiErrorMapper: 6 классов ошибок нет сети / таймаут -> Network
+00:00 +9: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: DTO и маппинг неизвестный status -> unknown (forward compatibility), id-число -> строка
+00:00 +10: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: DTO и маппинг TelemetryPageDto: items + next_cursor; битые точки отбрасываются
+00:00 +11: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor GET: 503, 503, 200 -> успех за 3 вызова, задержки с jitter <= потолка
+00:00 +12: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor POST без Idempotency-Key НЕ ретраится
+00:00 +13: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor 4xx не ретраится
+00:00 +14: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: RetryInterceptor fake_async: реальные таймеры backoff, 3 ретрая укладываются в окно
+00:00 +15: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: CircuitBreaker 5 ошибок подряд -> open: запросы не уходят; через 30 с half-open
+00:00 +16: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: ETag: 304 -> данные из кеша, трафик экономится
+00:00 +17: /Users/whyim/Desktop/MOBILE/mobile/test/network/network_test.dart: логи не содержат Authorization и паролей
+00:00 +18: All tests passed!

@@ -1,0 +1,16 @@
+PASS  подключение без клиентского сертификата отклонено  нет CONNACK (соединение закрыто брокером)
+PASS  plain MQTT на порт TLS не проходит  нет CONNACK (соединение закрыто брокером)
+PASS  самоподписанный сертификат с CN=dev-001 отклонён (не наш CA)  нет CONNACK (соединение закрыто брокером)
+PASS  dev-000 со своим сертификатом подключился  Success
+PASS  dev-000 подписан на СВОИ команды  Granted QoS 1
+PASS  dev-000 с подпиской tenants/# получает ТОЛЬКО свои топики  получено 2: ['tenants/t1/devices/dev-000/commands/req']
+PASS  команда от имени dev-000 в топик dev-001 не доставлена  dev-001 получил 0
+PASS  брокер записал отказы в журнал  15 строк
+    1794695956: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+    1794695957: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+    1794695959: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+    1794695961: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+    1794695962: OpenSSL Error while trying to get the error[0]: error:0A00010B:SSL routines::wrong version number
+    1794695963: OpenSSL Error while trying to get the error[0]: error:0A0000C7:SSL routines::peer did not return a certificate
+
+8/8 проверок прошли

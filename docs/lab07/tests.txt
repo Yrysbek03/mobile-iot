@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/whyim/Desktop/MOBILE/mobile/test/realtime/ws_source_test.dart
+00:00 +0: автомат: connecting -> catchingUp -> connected; auth первым, потом subscribe
+00:00 +1: ping -> pong; подписка по видимости: diff и лимит 50
+00:00 +2: catch-up после разрыва: нет дыр и нет дублей на стыке
+00:00 +3: heartbeat watchdog: 45 с тишины -> переподключение с backoff
+00:00 +4: после 3 неудач -> polling раз в 30 с (graceful degradation)
+00:00 +5: Backoff: экспонента с full jitter, верхняя граница соблюдается
+00:00 +6: All tests passed!

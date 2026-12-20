@@ -1,0 +1,2 @@
+коды ответов: {200: 200}
+GET /api/v1/devices: n=200 p50=3.2 ms p95=4.8 ms min=2.3 max=21.6 mean=3.6

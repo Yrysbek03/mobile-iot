@@ -1,0 +1,6 @@
+Регрессия Lab 10–11 после Lab 12 (2026-12-20 02:10)
+security_checks.py: 25/25 проверок прошли
+prov-e2e: 26 PASS, 0 FAIL
+docs/lab10/e2e.txt:ИТОГ provisioning (n=5): min 0.87 с, медиана 0.89 с, max 0.89 с
+docs/lab10/app-e2e.txt:ИТОГ (n=5): min 1.57 с, медиана 1.60 с, max 1.64 с; цель < 90 с
+flutter test test/provisioning: All tests passed

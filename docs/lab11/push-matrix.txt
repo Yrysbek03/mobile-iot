@@ -1,0 +1,53 @@
+
+===== состояние: fg (устройство push-fg)
+  процесс приложения: 8867
+  жду offline (LWT + грейс 60 с + тик 10 с)…
+  журнал приложения (PUSH <fg|bg> <тип> <dedup> id latency):
+    PUSH fg critical critical:push-fg:leak id=1975842627 latency=2420ms
+    PUSH fg anomaly anomaly:push-fg:humidity id=752110185 latency=-156ms
+    PUSH fg threshold threshold:push-fg:temperature id=567459922 latency=-407ms
+    PUSH fg offline offline:push-fg:- id=1629863512 latency=1972ms
+    PUSH fg critical critical:push-fg:leak id=1975842627 latency=584ms
+  системные уведомления (id, канал, заголовок):
+    id=1975842627 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+
+===== состояние: bg (устройство push-bg)
+  процесс приложения: 8867
+  жду offline (LWT + грейс 60 с + тик 10 с)…
+  журнал приложения (PUSH <fg|bg> <тип> <dedup> id latency):
+    PUSH bg critical critical:push-bg:leak id=25940816 latency=4055ms
+    PUSH bg anomaly anomaly:push-bg:humidity id=470628843 latency=765ms
+    PUSH bg threshold threshold:push-bg:temperature id=947801929 latency=2239ms
+    PUSH bg critical critical:push-fg:leak id=1975842627 latency=623ms
+    PUSH bg offline offline:push-bg:- id=1850157327 latency=-320ms
+    PUSH bg critical critical:push-bg:leak id=25940816 latency=-539ms
+  системные уведомления (id, канал, заголовок):
+    id=25940816 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+    id=1850157327 channel=device_status push-bg не в сети
+    id=1975842627 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+    id=947801929 channel=threshold_warning push-bg: температура выше нормы
+    id=470628843 channel=info push-bg: необычные показания
+
+===== состояние: term (устройство push-term)
+  процесс приложения: нет (убит)
+  жду offline (LWT + грейс 60 с + тик 10 с)…
+  журнал приложения (PUSH <fg|bg> <тип> <dedup> id latency):
+    PUSH bg critical critical:push-term:leak id=567170696 latency=1491ms
+    PUSH bg critical critical:push-fg:leak id=1975842627 latency=-487ms
+    PUSH bg anomaly anomaly:push-term:humidity id=824319214 latency=130ms
+    PUSH bg threshold threshold:push-term:temperature id=1468495211 latency=-236ms
+    PUSH bg critical critical:push-bg:leak id=25940816 latency=-456ms
+    PUSH bg offline offline:push-term:- id=1710241251 latency=-346ms
+    PUSH bg critical critical:push-term:leak id=567170696 latency=-473ms
+  системные уведомления (id, канал, заголовок):
+    id=567170696 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+    id=1710241251 channel=device_status push-term не в сети
+    id=25940816 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+    id=1468495211 channel=threshold_warning push-term: температура выше нормы
+    id=1975842627 channel=critical_alert 🔁 АВАРИЯ: Обнаружена протечка воды
+    id=1850157327 channel=device_status push-bg не в сети
+    id=947801929 channel=threshold_warning push-bg: температура выше нормы
+    id=824319214 channel=info push-term: необычные показания
+    id=470628843 channel=info push-bg: необычные показания
+
+скриншоты: docs/lab11/screenshots/push-*-screen.png, docs/lab11/screenshots/push-*-shade.png

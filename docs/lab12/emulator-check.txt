@@ -1,0 +1,27 @@
+Lab 12, этап 1 — проверка на эмуляторе Pixel_8 против стенда (2026-12-08)
+Сборка: flutter build apk --debug --dart-define=REALTIME=ws --dart-define=API_BASE_URL=https://10.0.2.2:8443 ...
+Состояние outbox читалось из БД приложения (run-as … cat files/alerts.sqlite + WAL, sqlite3),
+состояние команд на сервере — из PostgreSQL (таблица commands).
+
+1. Онлайн: список из GET /api/v1/sync (full, затем по курсору), без баннера.        screenshots/01-online.png
+2. Airplane Mode + force-stop + запуск: вход без сети (профиль из secure storage),
+   список из drift, баннер «Нет связи с сервером. Показаны сохранённые данные от …».   screenshots/02-offline-cold-start.png
+3. Без сети «Выключить» (dev-000) ×2: кнопка «Будет отправлено при появлении сети»,
+   outbox: relay {"on": false}, queued, expires_at = created_at + 120 с, backoff-повторы.   screenshots/03-offline-command-queued.png
+4. Сеть включена в момент T (триггеров connectivity ещё нет — сработал таймер backoff):
+     +5…21 с  queued/5 queued/0
+     +27 с    sent/5 sent/0          (вторая ждала первую — порядок по устройству)
+     +32 с    confirmed confirmed    (ack пришёл через pull /sync)
+   Сервер: обе команды acked; ttl_sec = 69 и 84 (остаток срока, не 120);
+   queued_at 13:52:01 / 13:52:16 (нажатие), created_at 13:52:51 / 13:52:52 (приём),
+   expires_at 13:54:01 / 13:54:16. Реле выключено.                                      screenshots/04-online-confirmed.png
+5. Просрочка: без сети нажатие, ожидание 130 с, сеть включена →
+   +50 с: expired, last_error «Срок команды истёк до отправки»;
+   на сервере строк с этим command_id: 0 (команда не отправлялась).
+
+Замечено (на этап 2):
+ - после возврата сети отправка ждёт текущий backoff (27 с и 50 с выше) — нужен триггер connectivity_plus;
+ - в офлайне карточки показывают кешированный статус «В сети» — нужен статус с учётом возраста данных;
+ - результат команды (queued/expired) на кнопке гаснет через 4 с — нужны статусы outbox на карточке и экран «Очередь»;
+ - запуск без сети: access-токена нет (он только в памяти) — после возврата сети AuthInterceptor
+   сделал refresh (18:52:32 POST /auth/refresh → 200), затем команды ушли. Работает.
