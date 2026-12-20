@@ -1,6 +1,11 @@
 // Golden-тест карточки: 4 статуса x 2 темы.
 // Первый запуск (создать эталоны):  flutter test --update-goldens test/golden
 // Дальше: flutter test test/golden — сравнивает пиксели с эталоном.
+// Эталоны сняты на macOS; на Linux шрифты растеризуются иначе (CI: 4,85 % пикселей) —
+// поэтому тег golden, а CI запускает тесты с --exclude-tags golden.
+@Tags(['golden'])
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

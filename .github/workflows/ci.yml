@@ -25,9 +25,9 @@ jobs:
       - name: Domain purity (Lab 3)
         run: bash ../scripts/check_domain_purity.sh
       - run: flutter analyze --no-fatal-infos
-      # все тесты; e2e против стенда сами пропускаются (skip) без переменных окружения
+      # все тесты, кроме golden (эталоны с macOS); e2e против стенда сами пропускаются без стенда
       - name: Tests + coverage
-        run: flutter test --coverage
+        run: flutter test --coverage --exclude-tags golden
       - name: Coverage summary
         run: |
           sudo apt-get install -y lcov >/dev/null
